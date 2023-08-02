@@ -576,3 +576,296 @@ These can all be changed simply by clicking on their current IDs in the top left
 
 
 If a new ID conflicts with an existing one, the ID editing field will turn red, and a new ID will not be set until the naming conflict is resolved.
+
+---
+
+# Custom variables and expressions
+
+## Quick Summary
+
+* Context Variables are static/immutable variables, available across the entire dialog session
+* Expression Variables are user-defined functions, available across the entire dialog session
+* Custom variables are only available for use when their values are set. If the values are not set, they will not be present or usable in the session
+
+---
+
+## Overview: Custom Variables and Expressions
+
+**DEL** supports custom variables and custom expressions, called **Context Variables** and **Expression Variables** respectively, which can be used as part of dialog *visibility*, *required* or *validation* logic. These special variables/expressions are especially helpful for several situations where custom functionality is needed:
+
+* If you need to pre-fill default data into a response field
+* When a filling session is to be initialised with pre-defined data, often pulled from an outside resource
+* Writing custom mathematical and logical functions
+
+Context variables and expression variables can be of the following types: `Text`, `Number`, `Boolean`, `Date`, or `Time` with the exclusion of `Note` type.
+
+Context variables and expression variables can be a combination of existing variables or function calls.  
+
+---
+
+## Context variables 
+
+**In terms of a dialog session, a context variable is a static variable: it is immutable in the dialog session and is available across the entire session.**  
+
+* A context variable has an ID, a type, and a default value.  
+* A context variable can be called by using its ID.
+  * Using a variable within a note: ID must be surrounded by curly braces. For example: ` {contextId}`.
+  * Using a variable within a response field: ID must be surrounded by curly braces. For example: ` {contextId}`.
+  * Using a variable within a logic rule/expression: Write variable name without curly braces. For example: `contextId`
+* A context variable's value is set outside of the context of the given dialog session and is not tied to any specific request ID. It works like a "hidden field", and typically, it is used to preload a given dialog session with data, such as preloading CRM data of an identified user, which is known before launching the session.  
+* A context variable  can also be any existing response ID in the current session. For example, if you have a Text type response with ID `myName`, you can output the value of `myName` in a `Note` type. Just surround the response ID with curley braces `{ }` from inside the `Note`. So, as a response ID: `myName` but as a context variable being called: `{myName}`.  
+
+Below are some examples to demonstrate what context variables can look like.
+
+<img width="1136" alt="context-variable-examples" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/8f3f383d-b1db-46e9-a434-3e0ce0f3b44e">
+
+---
+
+## Expression variables 
+**An expression variable is a user-defined function which is not coupled to any specific request ID. It can be used, for example, to find the sum of two request IDs of type `Number` or to validate a text input in multiple different responses.** 
+
+* An expression variable has an ID and an expression (function).
+* An expression variable can be called with its ID surrounded by curley braces. For example: `{expressionId}`.
+* An expression variable can be any of the response IDs in the current Dialob session, a logical expression, or a mathematical operation.
+  * **Response ID in the current session**: Examples include default IDs such as `text1`, `date3`, `boolean2` or user-created IDs such as `isNewCustomer`, `postalCode2`, etc..
+  * **Logical expression**: Example: `{date3 > date2}`, which can be read as "**If** date 3 is later (greater) than date 2, **then** return true".
+  * **Mathematical operation**: Example: `{1 + 5 + 2 * (6 / 3)}`, which can be read as "6 divided by 3, 2 multiplied by 2, and then 1 plus 5.
+
+Below are some examples to demonstrate what expression variables can look like.
+
+<img width="1134" alt="expression-variable-examples" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/b239d91c-1f29-471f-ab21-2c828573f3a9">
+
+**NOTE**: **Requests, expression variables or context variables** are *ONLY* available when their values are set. This means that if the value is not set, then they will not be not present in the given dialog context.  In other words, in **DEL**, there is no such thing in as a NULL as value for a variable.
+
+The next page outline the use of context and expression variables.
+
+---
+
+# Using custom variables and expressions
+
+## Quick Summary
+
+* Custom variables are created in the "Variables" menu item at the top of the Composer screen
+* Custom variables have many use cases, including
+  * Pre-filling data on a question 
+  * Initialising a form filling session with prefilled data
+  * Creation of custom functions
+  * Use in logic rules and expressions
+* It is recommended to leave custom variables' "Published" value unselected as per default, unless special implementation is required
+* A custom variable built using *question input data* becomes active only after all of its questions have been asked. This means that it must "wait" to receive input data before it can start working
+
+[How to call custom variables within a Note, Response field, and logic rule/expression](#calling-variables)  
+[Example basic use cases](#basic-use-cases)  
+[Using context variables to pre-fill default data in a question](#pre-fill)  
+[Using context variables to initialise a filling session with pre-defined data](#initialise-session)  
+[Using expression variables to perform mathematical and logical operations](#expression-variable-function)  
+
+---
+
+## Overview: Creating custom variables and expressions
+
+
+Context variables and expression variables can be created in the "Variables" menu at the top of the Composer window.  
+
+<img width="1919" alt="variables-menu" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/cefa3b6d-4d37-488b-9016-39dbf977c4f6">
+
+Selecting the "Variables" menu option will present you with the variables window. From here, you can choose to create context or expression variables via the tabs.
+
+<img width="1129" alt="variables-menu2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/5c3bea13-7e3e-4b35-982a-3a25693627b8">
+
+---
+
+**NOTE**: When you create a variable, it is important to take note of the "Published" feature.
+
+<img width="1138" alt="variables-published" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/66b5cd35-b167-49f2-98a3-62de851818be">
+
+**Context and expression variables both have the "Published" option.  Publishing a variable will make its value available on the filling side UI.**
+
+It is recommended that, unless required by a specific implementation, the "Published" setting remain unselected.
+
+**"Published" is unselected by default.**
+
+---
+
+### General example of creating and injecting a custom variable into a dialog
+
+For this example, we create a custom variable called `{age}` which will be of type `Number` and will have a default value of 15. This variable will be used in a Boolean response field and will prompt the user on the filling side with the following:
+
+`Is your age 15?`
+`YES/NO`
+
+We begin by creating our context variable.
+
+<img width="1138" alt="age3" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/31d5d0f0-95db-4dd5-a181-aadfa22ae5d8">
+
+Now that we have a variable created, we want to put it to use by inserting it into a response field. To do this, the we take the variable ID, surround it with curly braces`{ }`, and insert it in the field where we want to use it. In this case, it is in the "Label" field of ageQuestion1. 
+
+So, the variable's ID is `age`, but when used in a response field, we must refer to it as `{age}`.  
+
+In this next step, we create a boolean response field and place our context variable inside, remembering to surround it with curly braces: `{age}`. This boolean response field will ask the user if his/her age is equivalent to the default value set by the context variable, which we set to 15.  We then preview the variable on the filling side:
+
+<img width="1920" alt="age-context-variable-preview1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/e32f0d1b-9ccf-4249-bb96-6ce5598fb008">
+
+Before you can actually preview the form, it is important to remember that, whenever context variables are exist in a dialog, whether or not they are being used at the time, you will need to declare or check their default values before the filling side preview mode can be shown. This means that, after you click Preview but before you see your form, you will be presented with the Context Variable Preview window as seen below. This window will show you your context variables and any default values you have given them.
+
+In the example below, you can see here that a value of 15, which we set for our `{age}` context variable, shows up as the default value. This value will appear on the filling side unless we type in a different value.
+
+<img width="945" alt="is-your-age2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/c10e29d1-e1c5-40b9-82b1-4c3db99ba204">
+
+Finally, on the filling side, this is the output:
+
+<img width="1099" alt="is-your-age3" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/11f34334-9f0c-480d-9c5b-928a44f7bcf6">
+
+---
+
+## How to call and use custom variables {#calling-variables}
+
+* To use a variable within a note: ID must be surrounded by curly braces. For example: ` {addAges}`
+* To use a variable within a response field: ID must be surrounded by curly braces. For example: ` {addAges}`
+* To use a variable within a logic rule/expression: Write variable name without curly braces. For example: `addAges`
+
+
+---
+
+## Example basic use cases {#basic-use-cases}
+
+[Using context variables to pre-fill default data in a question](#pre-fill)  
+[Using context variables to initialise a filling session with pre-defined data](#initialise-session)  
+[Using expression variables to create a function to add two numbers together](#expression-variable-function)  
+
+---
+
+### Using context variables to pre-fill data in a question {#pre-fill}
+
+In this use case, a context variable is used to pre-fill a dialog response field with a default value for a customer's age.
+
+#### Step 1: Create context variable, specify its ID, type, and default value. Leave "Published" unchecked.
+
+<img width="1137" alt="age-context1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/c0560a32-6c19-47cc-a978-a4d214e3daa1">
+
+#### Step 2: Insert context variable into response field in Composer
+
+Create your response field and enter the context variable, surrounded by curly braces, right into your response field.
+
+<img width="1602" alt="age-context2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/deced35e-58c9-40ae-b4f4-111227182186">
+
+#### Step 3: Hit the Preview button to bring up the Context Variable preview before viewing the filling side
+
+<img width="939" alt="age-context3" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/9d7ac4a2-a6ec-49f6-98f4-c44389ea3b89">
+
+#### Step 4: Preview the filling side with the custom default value
+
+<img width="1119" alt="age-context4" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/f9f6ed59-fd3b-4001-a033-6f56c482e70e">
+
+---
+
+### Using context variables to initialise the filling session with pre-filled data {#initialise-session}
+
+Similarly to setting default values with context variables, DEL also supports a way to initialize the filling session with predefined data already prepared. This is done by declaring a set of attributes via context variables that are passed to the dialog as the filling session is started.
+
+In the same way as the previous example, you need to declare or confirm the values of the context variables on the Composer side before you can preview the form on the filling side. 
+
+In this next use case, we are going to create a filling session that outputs predefined data and does not require any user inputs to produce that data.  We will display three predefined values: `firstName`, `surname`, `age`.
+
+#### Step 1: Create context variables, specify their IDs, types, and default values. Leave "Published" unchecked.
+
+<img width="1135" alt="pre-fill1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/65e7e128-ba5e-4160-a5de-16c1f8c44ea4">
+
+ **Note**: Variable names must be the same, one-to-one, on both sides (variable and Composer side) in order for mapping to work.
+
+#### Step 2: Enter context variables in a `Note` Output type (for the sake of this exercise)
+
+Ensure that variable names are the same both in the Variable editor as well as on the Composer side.
+
+<img width="1608" alt="pre-fill2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/09e9d627-7c68-4482-b15f-b2894db321b6">
+
+#### Step 3: Before previewing filling side, set default values for context variables  
+
+Before context variables can work, their default values must be set. If you create context variables without also assigning their default values, Composer will prompt you to assign their default values before dialog Preview mode for the filling side can be activated.
+
+The window below will appear when you hit the "Preview" button. You'll be prompted to input the context variable default values.
+
+<img width="946" alt="pre-fill3" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/4ab70c91-ccdc-47da-8ee1-f72698dee773">
+
+#### Step 4: Replace the variables' default values with the data you want pre-filled on the filling side
+
+<img width="946" alt="pre-fill4" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/2de801be-e32a-4c25-9994-2a1699c13bd9">
+
+#### Step 5: View output on filling side
+
+<img width="1123" alt="pre-fill5" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/570311a3-3d16-4bae-9344-b5187ec58335">
+
+---
+
+### Using expression variables to create and execute mathematical functions {#expression-variable-function}
+
+In this example, we create several expression variables which will perform mathematical and logical operations on data that the user inputs on the filling side. 
+
+#### Step 1: Create form inputs
+
+Before we create our expression variables, let's first create the inputs that the expression variables will perform operations on. We will create two inputs of type Integer: `number1` and `number2`.
+
+<img width="1607" alt="fun-with-numbers1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/5b4c041f-dfe3-4d50-a06d-1346a482958b">
+
+Previewing the filling side gives us this:
+
+<img width="1122" alt="fun-with-numbers2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/004836f6-38b2-435e-985c-3b1cb1a83a4d">
+
+#### Step 2: Write expression variable functions
+
+Next, we will create several expressions to perform operations on whatever integer input we get from the filling side.  Keep in mind that **creating an expression variable is almost the same as creating a context variable**:  
+
+* In the ID field, write the desired name of the custom function. This is how you will call this function later.
+* In the Expression field, write the ID(s) of the responses to process with the function as well as the mathematical / logical operators that will be used.
+* Remember to leave "Published" unchecked unless your specific implementation requires it be checked.
+* Expressions can be broken into multiple lines. The reason for this is to increase readability if the expressions grow long.
+
+The expressions we will create are as follows:  
+
+| ID                | Expression           |
+|-------------------|----------------------|
+| add               | number1 + number2    |
+| subtract          | number1 - number2    |
+| multiply          | number1 * number2    |
+| comboOperation    | (number1 + number2) * (number1 + number2) |
+| isGreater         | number1 > number2    |
+| isDifferentNumber | number1 != number2   |
+
+And in Composer, they look like this:
+
+<img width="1137" alt="fun-with-numbers4" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/3a2300d9-c337-42db-aa2c-386810d4ca36">
+
+**Calling an expression variable** works in the same way as calling a context variable. For this example, we are going to call the expression variables in a note output, where we will be able to view the outcome of their mathematical operations after the user has input integers into the filling side.  
+
+#### Step 3: Create a note output into which you can insert your expression variables and view the outcome of your operations
+
+Create a new output type: `note` in your group and enter the following:
+
+```markdown
+
+The sum after adding is: {add}.  
+
+The remainder after subtracting is: {subtract}.  
+
+The product after multiplying is: {multiply}.  
+
+The super fun comboOperation result is: {comboOperation}.  
+
+Is number1 greater than number2?  {isGreater}.
+
+Is number1 a different number than number2?  {isDifferentNumber}.  
+
+```
+
+Depending on how you laid out your group/input structure, on the Composer side, you should see something like this:
+
+<img width="1622" alt="fun-with-numbers5" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/241f98ca-b873-48b1-9892-b86b8c00fc60">
+
+#### Step 4: Preview and test
+
+Finally, hit the Preview button and test your form to see if everything is working correctly.
+
+<img width="1115" alt="fun-with-numbers6" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/defbd1ee-9dad-4a05-9f37-21db6c82fd92">
+
+**NOTE** A custom variable built using *question input data* becomes active only after all of its questions have been asked!
+This means that, for example, the expression variables created above in the previous cannot work until number1 and number2 have been answered on the filling side.
