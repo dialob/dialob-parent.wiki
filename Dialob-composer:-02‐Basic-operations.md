@@ -106,3 +106,61 @@ To delete a group, click the hamburger icon in the top right corner of the group
 
 <img width="1920" alt="delete-group" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/f11b07df-a699-49dd-93b2-900c2ece9918">
 
+---
+
+# Adding new items
+
+## Quick Summary
+
+* There are two ways to add new items: Via the hamburger icon + "Insert New" in the top right of an element, or "Add Item" button on the bottom left.
+* Adding an item via the hamburger icon creates the item outside of a group.
+* Adding an item via the 'Add Item' button creates the item within the active group.
+
+---
+
+## Overview
+
+Items consist of structures (groups), inputs, and outputs.  
+
+There are two ways to add a new item:
+
+1. **To create a new item WITHIN a group**: Use the "Add Item" button in the bottom left corner of a group. 
+2. **To create a new item OUTSIDE of a group**: Use the hamburger icon in the top right corner of a page or group and select "Insert new"
+
+---
+
+## Creating a new item WITHIN a group: Use the 'Add Item' button
+
+Using the 'Add Item' button at the bottom left corner of a group will create a new item within that particular group. See example below:
+
+<img width="1920" alt="add-item" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/ea717281-e891-4285-9d21-dc4ef18fbf3f">
+
+
+Select text input type and write a label.
+
+<img width="1920" alt="add-item2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/fba8bb51-3921-44a3-a9a8-5e1019e0d809">
+
+On the filling side, we see that our text input with the label "I am inside group 1" appears within group1.
+
+<img width="1248" alt="add-item3" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/08c686fb-b32f-4f69-97c2-8a5098d8f5d5">
+
+
+---
+
+## Creating a new item OUTSIDE of a group: Use the hamburger icon + 'Insert New'
+
+Creating a new item with the hamburger icon + "Insert New" from **within a group** will create a new item **below and outside** of the group. See example below:
+
+First, we add an input of type `text`.
+
+<img width="1920" alt="insert-new" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/2a79ade8-34b0-44c4-884e-9683cba04876">
+
+We add a label to `text1`.
+
+<img width="1920" alt="insert-new2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/a7a13562-b943-45ae-aa46-80d1e0ef56e3">
+
+On the filling side, we see that the `text1` with the label "I am outside of group 1" appears outside of Group1 but still inside Page1.
+
+<img width="1209" alt="insert-new3" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/935c059a-be9a-46af-8388-1d90b04556f0">
+
+---
