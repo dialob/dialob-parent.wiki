@@ -51,8 +51,8 @@ Lists are **key**-_value_ pairs (**id**-_list_Item_) that are used to populate d
 
 For more information on writing visibility rules, see [Writing visibility and requirement rules](#003_dialob_expression_language:_DEL/010_writing_visibility_and_requirement_rules)
 
+<img width="1125" alt="list-visibility1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/2cd617e7-6def-47d1-84a7-497e10412359">
 
-![List](advancedoperations/list-visibility1.png)
 
 **NOTE:** Next to the list name, you can utilise the "Users" option as a quick way to see how many responses are using this list and to identify unused lists.
 
@@ -82,20 +82,19 @@ The following screenshots demonstrate how to use a list in a Choice or Multi-Cho
 2. Click the hamburger icon in the top-right corner of the response editor. Then select Options. Select the desired list.
 3. Preview the filling side.
 
-
-![List 4](advancedoperations/list4.png)
+<img width="1615" alt="list4" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/36ab3804-0088-40cc-a96b-b7dfa86060cb">
 
 **Click the hamburger icon in the top-right corner of the response editor. Then select Options. Select the desired list.**
 
-![List 5](advancedoperations/list5.png)
+<img width="1611" alt="list5" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/f70f5f44-16ed-464b-92b1-b4103e61e1ca">
 
 **Insert the list at the response level. To do this, create a group, then create a response of type Choice or Multi-choice within that group. Finally, select and insert the list.**
 
-![List 6](advancedoperations/list6.png)
+<img width="943" alt="list6" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/84a5e920-80af-4962-9cc8-45c20ebf8a47">
 
 **Preview the filling side.**
 
-![List 7](advancedoperations/list7.png)
+<img width="1139" alt="list7" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/33a0eb5c-8526-460a-bf05-96af049f8200">
 
 **NOTE**: There is currently no external or visual indication that a response has a list attached to it. To check whether a response has a list bound to it, click the hamburger icon, then "Options".
 
@@ -123,20 +122,21 @@ The following example follows these steps to create a survey about user opinions
 
 **Create a survey group by selecting "Add item/Structure/Survey Group".**
 
-![Survey](advancedoperations/survey3.png)
+<img width="1610" alt="survey3" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/9a7b4d5f-84ca-4ec5-a769-9a367ba4a568">
 
 **Inside the survey group, create Survey Items. For this example, the Survey Items are the car brands we will ask opinions on.**
 
-![Survey](advancedoperations/survey5.png)
+<img width="1593" alt="survey5" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/7d26a0c4-67db-46f7-8ed5-77c6f5d337fa">
 
  **Create the list to populate the Survey Responses. The list will comprise the range of opinion choices for the user to select.**
 
-![Survey](advancedoperations/survey2.png)
+<img width="1134" alt="survey2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/33a8d358-256f-4cdc-a703-d1f65fd708a1">
 
 **Insert the list into the Survey Group by selecting the hamburger icon at the top-right of the **group**.**
 
-![Survey](advancedoperations/survey7.png)
+<img width="1601" alt="survey7" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/53145aa7-efec-454e-b762-a337a63d867d">
 
 **Preview the filling side.**
 
-![Survey](advancedoperations/survey6.png)
+<img width="1115" alt="survey6" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/d72cee8b-41c6-4ead-94a2-91e9fdabb04d">
+
