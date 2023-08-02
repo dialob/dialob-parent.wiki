@@ -371,3 +371,128 @@ Append your list to a choice or multi-choice input type, write your question, an
 * This means the following: Composer will ignore the values of a CSV file associated with a language that has not been defined in Composer prior to CSV upload.  
 * If you forget to activate a desired language prior to CSV upload, or you just wish to add support for other languages after the initial upload, activate the desired language via the Translation function and **reupload your list.**
 * When looking at your list in the Lists window, you will see only the values associated with the currently active language in Composer. Changing the active language will change the values in the list to the specified language.  
+
+---
+
+# Downloading Dialog metadata
+
+## Quick Summary
+
+* Forms can be downloaded in JSON format
+
+---
+
+## Overview  
+
+You can download a JSON file at any time which describes your current Dialog.  
+
+Simply click on the download icon in the top right of the Composer window.
+
+---
+
+<img width="546" alt="download-json" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/3623624c-9c15-4958-8101-0d997aaf8465">
+
+---
+
+# Localisation
+
+## Quick Summary
+
+* Create multi-language forms with the Translation feature
+* Built-in languages include English, Estonian, Finnish, and Swedish. Additional language support can be added according to your needs.
+* If you start a filling session with incomplete translations, the untranslated items will not appear!
+* There are two modes to use when creating/activating a new language: 
+  * [Create Empty](#empty)
+  * [Copy from Active](#active)
+* Test your translations on the filling side by changing the active language either via the Translation window OR via the language dropdown in the Composer upper menu
+
+[Activating a new language](#activating)  
+[How to start translating items](#translating-items)  
+[Testing](#testing)  
+
+---
+
+## Overview
+
+Dialob enables you to create multi-language forms via a simple Translation feature.  There are three main items within the Translation window:
+
+1. **Languages Tab**: All activated languages, including the currently active language of the filling side. Within this tab, you can also set the active language for your filling session. The active language is indicated with the language name inside of a blue highlighted box.
+
+2. **Fields Tab**: All form fields, including Page, Group, and Question-level labels
+
+3. **Lists Tab**: All list items
+
+<img width="1133" alt="translation1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/4b1fbcdf-f931-4354-8503-ec7c9834e60a">
+
+---
+
+## Activating a new language {#activating}
+
+When you activate a supported new language, any translations you have written for fields and items will appear in that language on the filling side as long as they have been defined.  Filling side buttons will automatically be translated into the active language.
+
+From the screenshots above and below, you can see that English is the only supported language on our form. Also, the blue highlighted box indicates that English is the currently active language. 
+
+To activate a new language, select it from the "Add new language" dropdown. Currently, English, Swedish, Finnish, and Estonian come built-in. Support for additional languages can be added per client request.
+
+<img width="1131" alt="translation2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/e9854fc1-d1f9-45a7-99e4-77d68cc9c7a1">
+
+Take note of the two creation method options: **Copy from Active** and **Create Empty**.  
+
+### Copy from Active {#active}
+
+This feature will create the new language and populate its values with a copy of the values in the currently active language. In practice, this means that if your currently active language is English, and you create a new language with the "Copy from Active" option, you will see your existing values copied to the new language's values, but they will still be in English. The copied values will need to be manually deleted and translated accordingly.
+
+This is the result when selecting "Copy from Active":
+
+<img width="1130" alt="copy-from-active" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/ca891244-744b-47ca-ab3c-f63a5b155654">
+
+NOTE: When creating new translations via "Copy from Active", you can be assured that there will never be any blank fields or items on the filling side. If you forget to translate certain items into the active language of the filling side, they will appear in the language from which they were copied, thus ensuring that every field has at least some text in it.
+
+### Create Empty {#empty}
+
+This feature will activate the new language without copying the values from the currently active language, essentially leaving you with a "blank slate" with which to start writing your translations, no deleting needed.  
+
+This is the result when selecting "Create Empty":
+
+<img width="1130" alt="create-empty" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/5a9f18e1-5bed-4432-a41b-cecabd95aee7">
+
+NOTE: If you forget to translate some fields and then start a filling session with incomplete translations, the untranslated items will not appear, causing empty fields on the flling side.  You can easily see if there are any remaining untranslated items by checking the "problems" box. If the "problems" box indicates a number other than zero, simply click on the box and you will be taken to the untranslated item.
+
+---
+
+## How to start translating items {#translating-items}
+
+Upon activating a new language, you can begin to translate your items. In this example below, we activated the Estonian language and selected the "Create empty" option. We then navigated to the "Fields" tab.
+
+There are two things to be aware of here.
+
+* **Blue "Problems" message**: This will display how many untranslated items there are. Once all items have been translated, the "problems" will change to zero.
+* **"Show language" dropdown**: Click here to select the language into which you want to translate your items. In our case, we will select Estonian language. Note that you cannot proceed with translations until you have chosen the language to show in the Translation window.
+
+**NOTE**: To make additional languages appear in this dropdown into which you can translate, you need to activate them in the Languages tab first.  
+
+<img width="1130" alt="translation3" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/0a8c02bc-3c9d-4cab-a650-b60123863e6a">
+
+Once you have clicked your desired language inthe "Show language" dropdown, the translation text box will appear on the right.
+
+To start additing translations, click the row/value you wish to translate, and write your translations in the Translation box.
+
+<img width="1130" alt="translation4" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/86588f18-c000-4479-8a8a-5f1e6ab2cb35">
+
+Now, we have written all the translations. Note that the "problems" message is now zero.
+
+<img width="1130" alt="translation6" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/135de4c3-c9b9-4f89-bc33-3fff058f6c26">
+
+---
+
+## Testing {#testing}
+
+You can test that your translations appear correctly on the filling side first by changing the active language either via the Translation window OR via the language dropdown in the Composer upper menu.
+
+<img width="556" alt="activate-language" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/973e9247-3676-40e0-845c-ab8864f99422">
+
+In this example, we select "Estonian" from the dropdown and then select "Preview", and on the filling side, everything is correct:
+
+<img width="1114" alt="est-translation" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/11a8e3a7-49c7-4c42-845f-3c490b721ea6">
+
+
