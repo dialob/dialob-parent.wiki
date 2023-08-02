@@ -210,3 +210,78 @@ As an example, if a question requires that a user enter a first name, the type c
 * **Choice**: Return type will be an ID of selected row in the list
 
 * **Multi-Choice**: Return type will be a set of an ID of selected rows from the list
+
+---
+
+# Output Types
+
+## Quick Summary
+
+* **Note** type is the only output type currently supported in Dialob
+  * It is used to provide additional information on the filling side
+  * It has no return value
+
+---
+
+## Overview
+
+Note is an output type which is used to provide additional / general information about a question, on the filling side, to assist users in answering questions.
+
+There is no return value to note type.
+
+Note text can be styled with Markdown. [Markdown Syntax Guide](https://www.markdownguide.org/)
+
+---
+
+## Example of Note type
+
+<img width="1120" alt="note-example1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/a93a7e0b-660e-4142-a51b-4965bcbd8b6f">
+
+---
+
+# Reordering items
+
+
+## Quick Summary
+
+* The tree view on the left side of the Composer window shows you the current order of present form items
+* To rearrange items, drag and drop them within the tree
+
+---
+
+## Overview  
+
+Tree view shows you the current hierarchy of items as they appear both on the Composer side and on the filling side.  
+
+To rearrange your form items, simply click on them in the tree view, and then drag and drop them in the desired location.
+
+---
+
+## Example of the tree view
+
+<img width="504" alt="tree-view1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/ae39c491-e097-40e7-a773-26dd3933e495">
+
+---
+
+# Testing fill side
+
+## Quick Summary
+
+* Forms can be live-tested at any time with the "Preview" feature
+* Preview is located in the top right corner of the Composer window
+* Preview mode is not accessible if a form has errors
+
+---
+
+## Overview  
+
+You can test your form live, at any time in the creation process.
+
+To activate Preview Mode, simply click "Preview" in the upper right corner of the Composer window.
+
+**NOTE**: Any existing errors will need to be resolved before you can utilise Preview Mode.
+
+---
+
+<img width="534" alt="preview1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/b2e9585f-5a86-4d46-ae89-2d77a0405a35">
+
