@@ -759,3 +759,49 @@ On the filling side:
 <img width="1107" alt="survey-example2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/cfdb819c-cc68-4324-b339-5cbb5956f608">
 
 ---
+
+# Time type
+
+## Quick Summary
+
+* Time type returns a time in the format of "hh:mm:ss".
+* Time type appears as a time picker on the filling side.
+
+---
+
+## Overview  
+
+Time type creates a time picker on the filling side:
+
+<img width="1185" alt="time-picker" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/3febc6d1-4b6b-4503-8489-ce635b3de212">
+
+---
+
+## Creating a new time response
+
+1. Select "Add item" --> "Structure" --> "Group" 
+2. Select "Add item" --> "Inputs" --> "Time"
+
+
+## Validating Time type 
+
+Logical operators can be used to determine the relation of different time values to each other.
+
+Using the "less than" `<` operator essentially means "earlier than" in Time type.  The "greater than" `>` operator essentially means "later than".
+
+
+For example:
+
+To check if Time1 is earlier than Time2, use the "less than" operator: `>` 
+
+`time1 > time2`  
+
+On the Composer side:
+
+![time1](https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/5a3a53cd-b022-4f2b-b8f0-d63231637d46)
+
+On the filling side:
+
+![time2](https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/ce1df387-2e32-47fa-aeb8-603204a8803c)
+
+
