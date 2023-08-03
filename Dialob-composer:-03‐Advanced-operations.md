@@ -9,14 +9,6 @@
   * used in combination with Choice or Multi-choice types must be inserted **at the response level**.
   * used in combination with Survey Group or Vertical Survey Group must be inserted **at the group level**.
 
-
-[Use cases of lists](#use-cases)  
-[Creating a Global list](#creating-global-list)  
-[Creating a Local list](#creating-local-list)  
-[Setting list visibility rules](#list-visibility)  
-[Using a List in a Choice or Multi-Choice Response Field](#using-list-choice-multichoice)  
-[Using a List in a Survey Group or Survey Group Vertical Response Field](#using-list-survey-group)
-
 ---
 
 ## Overview
@@ -30,7 +22,7 @@ Lists are **key**-_value_ pairs (**id**-_list_Item_) that are used to populate d
 
 ---
 
-### Creating a global list {#creating-global-list}
+### Creating a global list
 
 1. Select "Lists" option from the top menu of the Composer screen.
 2. Create a new list by selecting "Add new list".
@@ -43,7 +35,7 @@ Lists are **key**-_value_ pairs (**id**-_list_Item_) that are used to populate d
 
 ---
 
-### Setting visibility rules for list items {#list-visibility}
+### Setting visibility rules for list items
 
 * To write a visibility rule, click the "eye" icon to the left of the item's key. A gray eye indicates that no rule exists, whereas a black eye indicates that a rule does exist.
 * The rule is edited at the bottom of the list window.
@@ -58,7 +50,7 @@ For more information on writing visibility rules, see [Writing visibility and re
 
 ---
 
-### Creating a local list {#creating-local-list}
+### Creating a local list
 
 Local lists are created **at the response level** or **at the group level**.
 
@@ -70,7 +62,7 @@ Click the hamburger icon in the top-right corner of the response editor. Then se
 
 ---
 
-### Using a list in a Choice or Multi-Choice response field {#using-list-choice-multichoice}
+### Using a list in a Choice or Multi-Choice response field 
 
 Lists used in combination with `Choice` or `Multi-choice` types must be inserted **at the response level**.  
 Lists used in combination with `Survey Group` or `Vertical Survey Group` must be inserted **at the group level**.
@@ -100,7 +92,7 @@ The following screenshots demonstrate how to use a list in a Choice or Multi-Cho
 
 ---
 
-### Using a list in a Survey Group or Survey Group (Vertical) response field {#using-list-survey-group}
+### Using a list in a Survey Group or Survey Group (Vertical) response field 
 
 Creating a survey question is done at the **group level** through the creation of a "Survey Group" or "Survey Group (Vertical)".  
 
@@ -150,11 +142,6 @@ The following example follows these steps to create a survey about user opinions
 * Dialob forms created via branching will not appear in Version History
 * Multiple users editing the same dialog session simultaneously will result in unpredictable Dialob behaviour
 
-[Examples of tagging: Linear and Branching](#examples)  
-[How to create a tag](#create-tag)  
-[Downloading tagged versions as JSON](#Downloading-tagged-versions)
-[Multiple users accessing the same dialog session simultaneously](#multiple-users)  
-
 ---
 
 ## Overview
@@ -167,7 +154,7 @@ Dialob currently supports two forms of versioning: **Linear** and **Branching**.
 
 ---
 
-### Examples of Tagging: Linear and Branching {#examples}
+### Examples of Tagging: Linear and Branching
 
 **Branches** are created by copying the original version to create a duplicate to be edited. The branching functionality is not currently available in the "Version" menu, and branched versions will not appear in Version history.
 
@@ -199,7 +186,7 @@ Branching, on the other hand, produces "lateral" versions based on the same orig
 
 ---
 
-### How to create a tag {#create-tag}
+### How to create a tag 
 
 **Linear tags** are created via the "Version" menu in the Composer window.
 
@@ -216,7 +203,7 @@ Branching, on the other hand, produces "lateral" versions based on the same orig
 
 ---
 
-### Downloading tagged versions {#Downloading-tagged-versions}
+### Downloading tagged versions 
 
 Previous tags can be downloaded as JSON files via the versioning window.
 
@@ -224,7 +211,7 @@ Previous tags can be downloaded as JSON files via the versioning window.
 
 ---
 
-### Multiple users accessing the same dialog session at the same time {#multiple-users}
+### Multiple users accessing the same dialog session at the same time 
 
 In the Dialob lifecycle, it is possible for multiple versions of the same dialog to co-exist at the same time.  For example, a situation may occur when one user is working with an older version on the filling side, while, at the same time, another user decides to create a new version.  Because session IDs are associated with the user's login, the user with the older version will proceed with the older version while the user with the newer version will proceed with the newer version.  Dialob's default behaviour is to allow this, but it can be modified if needed.  
 
@@ -240,13 +227,6 @@ Also, when in the production environment, one user can be editing a dialog on th
 * Uploaded CSV files must follow the required format for Composer to apply them
 * Supported form languages must be created via Translations **before** uploading a multi-language CSV file, otherwise those language values will be ignored by Composer
 
-[What is a valueset?](#valueset)  
-[Required CSV format and notes](#format)  
-[Localisation and valuesets](#localisation)  
-[Simple outline of steps to list-building with CSV](#outline)  
-[Step-by-step walkthrough: Build a single-language list with CSV](#walkthrough)  
-[Important notes and troubleshooting multi-language list-building with CSV](#multilanguage)
-
 ---
 
 ## Overview
@@ -259,7 +239,7 @@ You can also download any list valuesets as a CSV file.
 
 ---
 
-### What is a valueset?{#valueset}
+### What is a valueset?
 
 A valueset is the key-value pair for a list item (unique id + item text/description). See this example from a list entitled "animals":
 
@@ -271,7 +251,7 @@ Valuesets created via CSV files can be localised for a particular language, simp
 
 ---
 
-### Required CSV format and notes {#format}
+### Required CSV format and notes 
 
 A CSV file must follow this format:
 
@@ -307,7 +287,7 @@ _To avoid this issue, be sure to activate your desired languages via the Transla
 
 ---
 
-### Simple outline of steps to list-building with CSV {#outline}
+### Simple outline of steps to list-building with CSV 
 
 Below is a simple outline for creating a list using CSV files from Google Sheets. A more detailed walkthrough for this process follows the outline.
 
@@ -327,7 +307,7 @@ Below is a simple outline for creating a list using CSV files from Google Sheets
 
 ---
 
-### Step-by-step walkthrough of single-language list-building with CSV {#walkthrough}
+### Step-by-step walkthrough of single-language list-building with CSV 
 
 **1. Create a CSV file and download it in .csv format _only_**
 
@@ -365,7 +345,7 @@ Append your list to a choice or multi-choice input type, write your question, an
 
 ---
 
-### Important notes and troubleshooting multi-language list-building with CSV {#multilanguage}
+### Important notes and troubleshooting multi-language list-building with CSV
 
 * To ensure that all of your CSV's languages are recognised and added to your form upon upload, supported form languages **must be created** via the [Translations](#001_advanced_operations/002_translations) feature **BEFORE** you upload your CSV file!  
 * This means the following: Composer will ignore the values of a CSV file associated with a language that has not been defined in Composer prior to CSV upload.  
@@ -406,10 +386,6 @@ Simply click on the download icon in the top right of the Composer window.
   * [Copy from Active](#active)
 * Test your translations on the filling side by changing the active language either via the Translation window OR via the language dropdown in the Composer upper menu
 
-[Activating a new language](#activating)  
-[How to start translating items](#translating-items)  
-[Testing](#testing)  
-
 ---
 
 ## Overview
@@ -426,7 +402,7 @@ Dialob enables you to create multi-language forms via a simple Translation featu
 
 ---
 
-## Activating a new language {#activating}
+## Activating a new language 
 
 When you activate a supported new language, any translations you have written for fields and items will appear in that language on the filling side as long as they have been defined.  Filling side buttons will automatically be translated into the active language.
 
@@ -438,7 +414,7 @@ To activate a new language, select it from the "Add new language" dropdown. Curr
 
 Take note of the two creation method options: **Copy from Active** and **Create Empty**.  
 
-### Copy from Active {#active}
+### Copy from Active 
 
 This feature will create the new language and populate its values with a copy of the values in the currently active language. In practice, this means that if your currently active language is English, and you create a new language with the "Copy from Active" option, you will see your existing values copied to the new language's values, but they will still be in English. The copied values will need to be manually deleted and translated accordingly.
 
@@ -448,7 +424,7 @@ This is the result when selecting "Copy from Active":
 
 NOTE: When creating new translations via "Copy from Active", you can be assured that there will never be any blank fields or items on the filling side. If you forget to translate certain items into the active language of the filling side, they will appear in the language from which they were copied, thus ensuring that every field has at least some text in it.
 
-### Create Empty {#empty}
+### Create Empty 
 
 This feature will activate the new language without copying the values from the currently active language, essentially leaving you with a "blank slate" with which to start writing your translations, no deleting needed.  
 
@@ -460,7 +436,7 @@ NOTE: If you forget to translate some fields and then start a filling session wi
 
 ---
 
-## How to start translating items {#translating-items}
+## How to start translating items 
 
 Upon activating a new language, you can begin to translate your items. In this example below, we activated the Estonian language and selected the "Create empty" option. We then navigated to the "Fields" tab.
 
@@ -485,7 +461,7 @@ Now, we have written all the translations. Note that the "problems" message is n
 
 ---
 
-## Testing {#testing}
+## Testing 
 
 You can test that your translations appear correctly on the filling side first by changing the active language either via the Translation window OR via the language dropdown in the Composer upper menu.
 
@@ -505,10 +481,6 @@ In this example, we select "Estonian" from the dropdown and then select "Preview
 * Requests consist of two parts: Request Type (string, boolean, number, etc.) and meta data (e.g. the question the user will be responding to on the filling side)
 * Group, response (question), and Note IDs can be changed by clicking on their current ID in the top left corner of the item window
 * Page IDs can be changed by clicking on the hamburger icon next to their names
-
-[What is a Request?](#what-is-request)  
-[Request IDs and rules for writing them](#request-id-rules)  
-[How to change an ID](#change-id) 
 
 ---
 
@@ -530,7 +502,7 @@ The IDs for all other items can be seen in the top left corner of the items them
 
 ---
 
-## What is a Request? {#what-is-request}
+## What is a Request? 
 
 The main variable used in DEL is a special meta variable called **Request**. A Request is the meta variable used to gather (form user) input defined as **Response**.
 
@@ -548,7 +520,7 @@ DEL also allows the defining of variables without binding to a Request, for exam
 
 ---
 
-## Request IDs and rules for writing them {#request-id-rules}
+## Request IDs and rules for writing them 
 
 Request IDs (unique variable names) are automatically generated by Dialob Composer to speed up the development process and to ensure that each Request has a unique ID by default. The user can change them as desired, and user-defined Request IDs uniqueness is automatically checked in near real time. Dialob Composer’s built-in ID notation check is based on the following naming conventions:
 
@@ -561,7 +533,7 @@ Request IDs (unique variable names) are automatically generated by Dialob Compos
 
 ---
 
-## How to change an ID {#change-id}
+## How to change an ID 
 
 Changing an ID will update all references to this ID automatically.
 
@@ -654,12 +626,6 @@ The next page outline the use of context and expression variables.
 * It is recommended to leave custom variables' "Published" value unselected as per default, unless special implementation is required
 * A custom variable built using *question input data* becomes active only after all of its questions have been asked. This means that it must "wait" to receive input data before it can start working
 
-[How to call custom variables within a Note, Response field, and logic rule/expression](#calling-variables)  
-[Example basic use cases](#basic-use-cases)  
-[Using context variables to pre-fill default data in a question](#pre-fill)  
-[Using context variables to initialise a filling session with pre-defined data](#initialise-session)  
-[Using expression variables to perform mathematical and logical operations](#expression-variable-function)  
-
 ---
 
 ## Overview: Creating custom variables and expressions
@@ -718,7 +684,7 @@ Finally, on the filling side, this is the output:
 
 ---
 
-## How to call and use custom variables {#calling-variables}
+## How to call and use custom variables
 
 * To use a variable within a note: ID must be surrounded by curly braces. For example: ` {addAges}`
 * To use a variable within a response field: ID must be surrounded by curly braces. For example: ` {addAges}`
@@ -727,7 +693,7 @@ Finally, on the filling side, this is the output:
 
 ---
 
-## Example basic use cases {#basic-use-cases}
+## Example basic use cases 
 
 [Using context variables to pre-fill default data in a question](#pre-fill)  
 [Using context variables to initialise a filling session with pre-defined data](#initialise-session)  
@@ -735,7 +701,7 @@ Finally, on the filling side, this is the output:
 
 ---
 
-### Using context variables to pre-fill data in a question {#pre-fill}
+### Using context variables to pre-fill data in a question 
 
 In this use case, a context variable is used to pre-fill a dialog response field with a default value for a customer's age.
 
@@ -759,7 +725,7 @@ Create your response field and enter the context variable, surrounded by curly b
 
 ---
 
-### Using context variables to initialise the filling session with pre-filled data {#initialise-session}
+### Using context variables to initialise the filling session with pre-filled data 
 
 Similarly to setting default values with context variables, DEL also supports a way to initialize the filling session with predefined data already prepared. This is done by declaring a set of attributes via context variables that are passed to the dialog as the filling session is started.
 
@@ -797,7 +763,7 @@ The window below will appear when you hit the "Preview" button. You'll be prompt
 
 ---
 
-### Using expression variables to create and execute mathematical functions {#expression-variable-function}
+### Using expression variables to create and execute mathematical functions 
 
 In this example, we create several expression variables which will perform mathematical and logical operations on data that the user inputs on the filling side. 
 
