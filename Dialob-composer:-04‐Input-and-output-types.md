@@ -347,8 +347,7 @@ Multi-choice type utilises a global or local list to populate a multiple-choice 
 
 Below is an example of a multi-choice type on the filling side: 
 
-
-![Multi-choice respone example](types/multi-choice-example.png)
+<img width="1150" alt="multi-choice-example" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/70a9416e-c9ab-475c-aa18-bb6be36c3752">
 
 ---
 
@@ -640,5 +639,123 @@ On the Composer side
 On the filling side
 
 <img width="1113" alt="rowgroup-visibility2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/b79247e6-91ff-4be5-a5a6-b7c560edaa7d">
+
+---
+
+# Survey type
+
+## Quick Summary
+
+* A complete Survey response type is comprised of three parts: Survey group, survey options, and survey inputs
+* A Survey return type is a key
+* Survey buttons can be horizontally or vertically arranged
+* Follow the (visual) guide below to create a Survey response type.
+
+---
+
+## Overview  
+
+Survey type uses radio buttons to collect input from users. Below is an example:
+
+<img width="1118" alt="survey-filling-side" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/761136f4-b4aa-4f8a-b736-122d1c26f385">
+
+
+Survey types function a bit differently than other types.  For example, where a **Text** response type is located within a group which can contain any number of various response types, a **Survey** response type is the group itself. 
+
+**A complete Survey response type is comprised of three parts:**
+
+1. The **survey group**, which can be thought of the "question" itself.
+2. The **survey options** which are created with a global or a local list. 
+3. The **survey inputs**, which are text fields. 
+
+In summary, one survey group is the equivalent of one survey "whole" encompassing these three elements. This example below illustrates the three cohesive elements of a Survey response type as they appear on the filling side.
+
+<img width="1118" alt="survey-filling-side-b" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/03e96105-f9b4-4b31-8c85-8054b72f57d7">
+
+---
+
+## Creating a new survey response
+
+A Survey response type is created as a Survey Group or Survey Group (Vertical). 
+
+To create a survey:
+
+* Click "Add item"
+* Select "Structure"
+* Select "Survey Group" or "Survey Group (Vertical)"
+* Give your survey question a name by writing in the Survey Group label field
+* Create a global/local list and attach it to the Survey group via the Survey Group-level hamburger icon + "Options" hamburger.
+* Create survey inputs by clicking "Add item" in the bottom left of the Survey Group, and select "Survey Item". Write your text accordingly.
+
+Follow the guide below for screenshots of this process.
+
+---
+
+## Visual guide to creating a survey group
+ 
+**Click the "Add item" button and select "Structure", then "Survey Group".**
+
+<img width="1630" alt="survey-group" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/2144acd6-89ad-43e3-be93-18c7805872d8">
+
+**Next, survey values are needed to populate the Survey group. Create a list (Global or local) which will comprise your inputs.**
+
+<img width="1131" alt="survey-input-list" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/e49c116f-8ca7-40b6-a497-2d6d16d43120">
+
+**Next, apply your list of survey values to a survey group**  
+
+Click the hamburger icon in the top-right corner of the survey group. Then, select the list you wish to apply.
+
+<img width="936" alt="select-survey-input-list" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/9649bfce-1104-4c29-87e1-0ede7cb92710">
+
+**After that, create survey inputs by creating a survey input within the survey group**.
+
+<img width="1595" alt="create-survey-input" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/601452e5-79a7-48ec-a99b-a7256dfba692">
+
+
+---
+
+**Example screenshots**
+## Syntax for Survey type logic writing: Matching single and multiple items 
+
+When matching a single item:  
+`question1 = "opt1"`  
+Evaluates true when the return value of question1 is opt1.
+
+When matching multiple items:  
+`question1 in ("opt1", "opt3", "opt4")`  
+Evaluates true when the return value of question1 is one of the following: opt1, opt3 or opt5 possible *Survey* key values.
+
+When matching multiple items:  
+`question1 not in ("opt1", "opt3", "opt4")`  
+Evaluates true when the return value of question1 is NOT one of the following: opt1, opt3 or opt4 possible *Survey* key values.
+
+## Typical visibility-logic example 
+
+For this situation, we create a customer satisfaction survey. If the user indicates via a survey item that a service was "poor", we want to trigger a text input to appear so that we can collect additional information on how to improve in that area of service.
+
+We create a survey group and three survey inputs:
+
+* Friendliness of staff
+* Response time for service inquiries
+* Quality of solution to my problem
+
+We create three survey options via a local list. These options describe the quality of service:
+
+* `opt1` :  poor
+* `opt2` :  average
+* `opt3` :  good
+
+We add a visibility rule to a text field inside the survey group that will appear on the filling side if a user selects `opt1: poor` and to describe "Staff Friendliness".
+
+**Text input**: "Please tell us how we can improve our staff friendliness"
+**Visibility rule**: `survey1 = "opt1"`
+
+On the Composer side:
+
+<img width="1593" alt="survey-example1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/c4284dd2-2dc6-4a16-9d15-1f95cc67af03">
+
+On the filling side:
+
+<img width="1107" alt="survey-example2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/cfdb819c-cc68-4324-b339-5cbb5956f608">
 
 ---
