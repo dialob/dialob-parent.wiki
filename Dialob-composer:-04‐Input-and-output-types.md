@@ -330,3 +330,315 @@ On the filling side:
 
 ---
 
+# Multi-choice type
+
+## Quick Summary
+
+* Multi-choice type functions with an attached list
+* It allows users to choose **one or more** items from the list
+* A multi-choice return type will be a set of an ID of selected rows from the list
+* Creating a Choice and a Multi-choice type follows the same process
+
+---
+
+## Overview  
+
+Multi-choice type utilises a global or local list to populate a multiple-choice selection menu.
+
+Below is an example of a multi-choice type on the filling side: 
+
+
+![Multi-choice respone example](types/multi-choice-example.png)
+
+---
+
+## Creating a new multi-choice response
+
+
+**To create a multi-choice response, follow the steps of creating a choice response:**
+
+1. Create a group to contain your multi-choice response: Select "Add item" --> "Structure" --> "Group"
+2. Create the multi-choice input item: Select "Add item" --> "Inputs" --> "Multi-choice"
+3. Create or apply global or local list which will form the individual multi-choice items: Select the hamburger icon in the top right corner of the question window and select "Options". You will then be given the option to apply a global list or create a local list.
+
+---
+
+## Visual guide to creating a multi-choice type
+
+* **Create a group to hold your response.**
+* **Create a multi-choice input.**
+* **Write your group label and multi-choice label.**
+
+<img width="1617" alt="multi-choice1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/583a0f8a-cc96-42a6-bbb7-e7eb7e85aa9d">
+
+**After creating a group and a multi-choice input, click the hamburger icon in the top right corner of the question window and select `Options`. You will then be given the option to apply a global list or create a local list.**
+
+<img width="940" alt="multi-choice2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/eb897eef-744a-4ae0-9e4d-8cd8e5379e37">
+
+**Create a list of input items. Add visibility rules if desired.**
+
+<img width="842" alt="multi-choice3" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/cf0eb6b5-fd14-4291-949c-118d20653a61">
+
+**The filling side preview**
+
+<img width="1126" alt="multi-choice-after" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/0049fbf8-a342-48d0-94bc-cc4cf6b97466">
+
+---
+
+## Syntax for Multi-choice type logic writing 
+
+To write rules to evaluate Multi-choice responses, use the ID of the question you wish to evaluate against, followed by the `in` keyword, and then the ID of the Multi-choice question.
+
+Example: `"id1" in multichoice1`
+
+More examples: 
+
+When matching a single item: `"responseId1" in multichoiceId1`  
+Evaluates true when `responseId1` is selected from `multichoiceId1`
+
+When matching a single item: `"responseId1" not in multichoiceId1`  
+Evaluates true when `responseId1` is **not** selected from `multichoiceId1`
+
+When matching multiple items within the same multi-choice response: `"responseId1" not in multichoiceId1 or "responseId2" not in multichoiceId1`  
+Evaluates true when `responseId1` and `responseId2` are **not** selected from `multichoiceId1`
+
+---
+
+## Validation example 
+
+### Specifying the number of selections a user must make 
+
+To validate/specify the number of choices within a given multi-choice request, use the `count( )` function and create validation logic to fit your needs.  
+
+The example below shows a situation where the user is not permitted to choose nothing, and they are required to select at least two choices. 
+
+On the Composer side:
+
+<img width="1572" alt="multi-choice-validation" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/32f7a400-c651-4283-a31f-603c6f9cba7b">
+
+On the filling side, **before** a choice is made:
+
+<img width="1110" alt="multi-choice-validation2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/604d0c55-c90f-4b3d-9057-d3438e1a2e39">
+
+On the filling side, **after** the correct number of choices is made:
+
+<img width="1110" alt="multi-choice-validation3" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/0d194379-0dab-4d96-be4e-164859c0bd9c">
+
+---
+
+# Multi-row type
+
+## Quick Summary
+
+* Multi-row creates an inline row of any number of input fields
+* The number of rows in a multi-row element directly corresponds to the number of input fields created.
+* Multi-row-specific operations 
+  * Boolean operations: `any of`, `all of`
+  * Mathematical operations: `sum of`, `min of`, `max of`
+  * Count the number of row items currently selected: `count(rowgroupId)`
+
+---
+
+## Overview
+
+Multi-row creates an inline row of any number of input fields. The number of input fields created will determine how many rows the multi-row input will consist of.  
+
+Below is an example of a multi-row input with three input fields.
+
+**Composer side**
+
+<img width="1592" alt="multi-row-composer-example" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/8fdcc638-2aac-4ec6-9647-e62da1cf85ea">
+
+**Filling side**
+
+Note the "Add new" button. This will add as many identical rows as needed.
+
+<img width="1079" alt="multi-row-filling-example" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/46d9803c-457d-4625-9092-52c3df30137a">
+
+**Filling side after selecting "Add new" row multiple times.**
+
+<img width="1075" alt="multi-row-filling-example2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/0e2d0ef8-ad9d-4db4-9bfc-1a4d3c7960b5">
+
+---
+
+### Creating a multi-row response 
+
+
+**To create a multi-row group:**
+
+1. Create a multi-row group to contain your response: Select "Add item" --> "Structure" --> "Multi-row group"
+2. Create the label(name) for the multi-row group, which will serve as the prompt for the user on the filling side.
+3. Create the input fields: The input fields created here will be the visible fields on the filling side.
+
+<img width="1536" alt="multirow1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/2298d0ed-772a-47a0-aa93-ac39a44b389a">
+
+---
+
+<img width="1579" alt="multirow2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/7726ab98-990e-48ec-b627-81100ca0c5b3">
+
+---
+
+## Multi-row-specific operations 
+
+There are a number of DEL keywords that are specific to multi-row and perform various functions on multi-row elements:
+
+Mathematical operations: Applicable only to `number` and `decimal` types
+
+* `sum of`: Returns the sum of multi-row fields 
+* `max of`: Returns the highest value of multi-row fields
+* `min of`: Returns the lowest value of multi-row fields
+
+Boolean operations: Applicable only to `boolean` types
+
+* `any of`: Returns `true` if any boolean value in multi-row elements is selected `true`
+* `all of`: Returns `true` only when **all** boolean values in multi-row elements are selected `true`
+
+Counting the number of active row items:
+
+* `count(rowgroupId)`: The count function keeps track of the number of active rows in a multi-row group. Every time a new row item is added via the "Add" button, count is incremented by 1.
+
+---
+
+## Using multi-row-specific operators
+
+
+### Boolean operations 
+
+This example demonstrates `any of` and `all of` in action.  To create this example, we need to do several things:
+
+1. Create a multirow group
+2. Create two multirow elements of type `Boolean`. The input IDs are `boolean1` and `boolean2`. 
+3. Create two Expression Variables which will contain our `any of` and `all of` operations
+4. Create two Note type outputs to provide additional information on the filling side
+
+#### Steps 1 and 2: Create a multi-row group with two boolean inputs: boolean1 and boolean2
+
+* id: `boolean1` field label text: Boolean1: I return true if any of my rows are true  
+* id: `boolean2` field label text: Boolean2: I return true only when ALL of my rows are true  
+
+<img width="1596" alt="multirow-bool1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/117c8196-538f-40ac-b892-fc8e1b2c4cd9">
+
+#### Step 3: Create Expression Variables
+
+* id: `bool1` expression: `any of boolean1`
+* id: `bool2` expression: `all of boolean2`
+
+<img width="1134" alt="multirow-bool-variables" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/43bf5db6-e663-460c-8263-57f70ad43059">
+
+
+#### Step 4: Create Note outputs within which to call Expression Variables
+
+Create two different note outputs
+
+id: `note1` text: Boolean1: Are any of my rows true? 
+id: `note2` text: Boolean2: Are all of my rows true? 
+
+<img width="1592" alt="multirow-notes" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/49275a14-523e-4a47-930d-6eac078c34c8">
+
+
+#### Test
+
+After adding three rows, we select true/false and view our note output. 
+
+<img width="1110" alt="multirow-bool-filling" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/423eb274-b8bc-4b7f-9f96-36c599895a60">
+
+
+### Mathematical operations
+
+We can use `sum of`, `min of`, and `max of` with `number` and `decimal` types in the same way as we just did with Boolean types.
+
+The screenshots below were produced following the same steps as we took to produce the Boolean multirow screenshots. 
+
+Creating variables
+
+<img width="1131" alt="multirow-math-variables" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/c45b434b-6554-4ff8-988c-8c39a3324bc4">
+
+Creating inputs
+
+<img width="1570" alt="multirow-math-variables2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/e596a9b9-be5d-43f6-8d60-4d988d3e4171">
+
+Creating notes
+
+<img width="1571" alt="multirow-math-notes" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/dffbbbaf-a46d-4694-94d0-189f8cb9356d">
+
+Filling side test
+
+<img width="1096" alt="multirow-math-filling" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/b944b0f7-052e-49ff-89ba-86eeb67827cb">
+
+
+---
+
+## Count the number of row items currently selected using the `count(rowgroupId)` function
+
+It is possible to write logic to handle operations which are based on the number of currently active multi-row items. For example, you may want to show an input field only when/if a user adds more than a certain number of multi-row items. In this situation, you can use the `count(rowgroupId)` function to keep track of the number of selected row items.  On the filling side, every time the user clicks the "Add" button within the multi-row group, `count()` will increment by 1.
+
+To use `count()` in logic rules, you will need to supply it with the ID of the multi-row group that you want it to operate on: For example: `count(myMultiRow3)`.
+
+
+The example below demonstrates the filling side with the following:
+
+1. A note output that will display the number of selected row items
+2. A text input with a visibility rule that will be triggered whenever a user has added more than three multi-row items.
+
+**Screenshots**
+
+Filling side before selecting any rows:
+
+<img width="1456" alt="multirow-count" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/622703e1-0a55-4ea1-8007-bda5df99dd09">
+
+Filling side after selecting 4 rows and triggering visibility rules:
+
+<img width="1465" alt="multirow-count1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/52e0ef8b-a88b-432d-a458-74dfccbf48f3">
+
+Composer side:
+
+<img width="1915" alt="multirow-count-composer" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/62d61c21-cb8f-4aa0-a6ae-c7b3daf2342f">
+
+### Creating a similar example
+
+See the screenshot above for numbered assistance in following these instructions.
+
+1. Create a new rowgroup and give it as many input fields as needed
+2. Create a note output. It can be inside or outside of the multi-row group. (In the above example, the note output is **outside** the row group).
+3. Create an expression variable to use within the Note output. 
+    * Example expression variable: ID: `count1`, Expression: `count(rowgroup1)`
+4. Add your expression variable to your note in the "edit Markdown" field along with a descriptive text. Remember that when using an expression variable within a Note Markdown field, surround it with curly braces.
+    * Example of this expression variable within the note Markdown field: You have selected multi-row items!
+5. Add a new group.
+6. Add an input type in that group. 
+7. Write a visibility rule for that input that will determine when it will be shown. The rule below will show this input field if there are more than 3 active multi-row items.
+    * Example Visibility Rule: `count(rowgroup1) > 3`
+8. Test with Preview
+
+
+---
+
+## Visibility-logic example 
+
+### Showing an additional field within a multi-row type depending on a previous answer 
+
+In this example, we want to show a particular field within a multi-row item only if the user selects a particular boolean value.
+
+* We create a multi-row group with three input fields (two text fields and one boolean). 
+* We write a visibility rule to trigger the visibility of a fourth field (`list1`, a choice menu), if the user answers "Yes" to `boolean1`. 
+
+Our items are as follows: 
+
+`text2`: First Name  
+`text4`: Last Name  
+`boolean1`: Do you wish to be added to our mailing list?  
+
+...if the user answers "yes".... then show
+
+`list1`: Please select the topic you are most interested in.  
+Visibility rule: `boolean1 = true`  
+
+On the Composer side
+
+<img width="1591" alt="rowgroup-visibility1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/1d7da42e-3255-4836-87b1-369cc8c7e090">
+
+On the filling side
+
+<img width="1113" alt="rowgroup-visibility2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/b79247e6-91ff-4be5-a5a6-b7c560edaa7d">
+
+---
