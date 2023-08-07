@@ -674,3 +674,316 @@ Composer side
 Filling side preview
 
 <img width="1151" alt="date-validation2-2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/1ecbd52e-6711-4273-879c-67bc64157e1d">
+
+---
+
+# Validation Rules
+
+## Quick Summary
+
+* Validation rules ensure that filling side data matches stipulated requirements. 
+* Validations can be thought of as “Answer CANNOT be” whereas visibility and requirement can be thought of as “Answer MUST be”.
+* Validation rules should be accompanied by Validation Messages, which are short texts providing additional information to users on the filling side, either to give additional information on certain questions or to help them fix any errors that don't pass validation.
+* To make a validation message appear to the user on the filling side, the DEL rule must evaluate to `true`
+
+---
+
+## Overview
+
+Validation rules ensure that the data recorded on the filling side matches the requirements. Dialob matches the filling side data against the validation rule written on the Composer side, and if there is a discrepancy, a validation message will appear and alert the user.  
+
+Validation Messages are short texts providing additional information to users on the filling side, either to give additional information on certain questions or to help them fix any errors that don't pass validation. By default, these messages are blank in Composer. If you do not write a validation message and the user input doesn't pass validation for that particular question, an empty red text field will appear on the filling side because no actual text was specified or written. For that reason, it is a good idea to write clear validation messages when you write a validation rule, as these two things go hand-in-hand. 
+
+Validation messages appear on the filling side when they are triggered by a validation rule's evaluation: That is, when a validation rule evaluates to TRUE, the message will appear. 
+
+Validation rules are edited directly within the active question. They are not editable within the editor window at the bottom of the screen.
+
+
+See examples:
+
+**Validation rule and message on the Composer side:**
+
+<img width="1576" alt="validation-composer-side" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/490af6a5-9335-45d6-a767-96584aa32b35">
+
+**Validation rule and message on the filling side with message:**
+
+<img width="1090" alt="validation-filling-side1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/1f3fc1f6-a276-4b01-a53c-e2173759008e">
+
+**Validation rule and message on the filling side without message:**
+
+<img width="1102" alt="validation-filling-side2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/d927839e-242f-44dc-977e-b43f7723a988">
+
+---
+
+### Evaluation of Validation rules
+
+To make a validation message appear to the user on the filling side, the DEL rule must evaluate to `true`.  Therefore, the logic works opposite to visibility and required logic. Validations can be thought of as “Answer CANNOT be” whereas visibility and requirement can be thought of as “Answer MUST be”.
+
+**In other words, an evaluation of `TRUE` triggers the validation message and prevents the user from continuing to the next page of the form, whereas `FALSE` will not trigger the message and will allow the user to continue filling the form.**
+
+See these examples below:  
+
+<img width="1599" alt="personal-code-validation" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/397ff612-da1f-4a7c-aa0b-5e687fb10c12">
+
+<img width="1112" alt="personal-code-validation2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/7fa5c40b-9a4d-487f-9a47-0957471cf543">
+
+---
+
+# Visibility and Requirement Rules
+
+## Quick Summary
+
+* Visibility rules determine when and if a particular question is shown on the filling side.
+* Requirement rules determine whether a question must be answered before proceeding to the next page or completing the form.
+* Each page, group, list item, and question can have maximum of **one** visibility rule.
+* Each page, group, list item, and question can have **multiple** requirement rules.
+* For further examples of visibility rules in a list, see [Setting visibility rules for list items](#001_advanced_operations/000_lists/list-visibility)
+
+---
+
+## Overview
+
+**Visibility rules** determine when and if a particular question is shown on the filling side. What determines this is usually based on the answer to a previous question.  For example, if a user selects "other" from a drop-down list, a subsequent text field can be made to appear for collecting additional information.
+
+**Each page, group, list item, and question can have up to one visibility rule each.**
+
+**Requirement rules** determine whether a question must be answered before proceeding to the next page or completing the form.  Requirement rules have a default value of `false`, which means that the question is not required to be answered.  Simply writing `true` in the Requirement field is enough to make it universally required without dependency on any other question.
+
+**Each page, group, and question can have multiple requirement rules.**
+
+Visibility and Requirement rules are written into the rule editor at the bottom of the screen or window.
+
+Visibility and Requirement rules cannot be edited within the question itself as these fields are "read-only" within the question: The editor window at the bottom of the Composer screen must be used.  The rule editor will display the fields of the currently active question.
+
+---
+
+### Evaluation of Visibility and Requirement rules
+
+When considering how to write visibility and requirement rules to be triggered at the appropriate times, think of their evaluation in terms of “Answer MUST be”.  See these examples below:
+
+1. To trigger `text2` visibility, the answer to `boolean1` MUST BE true.
+
+<img width="1399" alt="visibility-rule1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/c298a2e4-6663-48af-8774-e40d8427be15">
+
+2. To make `text2` visible AND required, the answer to `boolean1` MUST BE true.
+
+<img width="1399" alt="visibility-rule2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/d4678ea7-8b69-4226-a408-fbc24b7ce88a">
+
+**To write a visibility or requirement rule for an active question, use the rule editor window at the bottom of the screen.**
+
+<img width="1907" alt="writing-logic1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/77a69086-eba4-4fdb-8524-f04e00969b57">
+
+**To write a visibility rule for a list item, use the "eye" icon next to the list item ID in the Global List modal.**
+
+<img width="1125" alt="list-visibility1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/090b0fd9-780c-49e7-aaac-b98102e73ebc">
+
+**To write a requirement rule for an active question, use the editor window at the bottom of the screen.**
+
+<img width="1715" alt="required-rule1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/d346d535-a5f8-471e-9567-c0d40fc2f4c0">
+
+In this case, text2 will only be a required field if the response to boolean1 in the previous field is `true`. 
+
+See more about visibility rules in a list: [Setting visibility rules for list items](#001_advanced_operations/000_lists/list-visibility)
+
+---
+
+# Regular Expressions in logic
+
+## Quick Summary
+
+* Regex format in a logic rule is as follows:
+  * `answer not matches "regex"`
+  * `answer matches "regex"` 
+* Dialob supports Java Regex in any variable, validation, or visibility rule.
+* Regex can evaluate only the structure of Strings, Numbers, Dates, etc., but they cannot ensure that this data is factually valid.
+* Validation logic must evaluate to true in order to make validation message appear on the filling side. 
+  * Write helpful validation messages to assist users in correcting their input if it doesn't match the Regex-stipulated format
+
+---
+
+## Overview
+
+### Java regular expressions and Dialob 
+
+Dialob supports the use of Java regular expressions (regex) in any variable and any validation or visibility rule. Using regex, form creators can write simple or complex rules to validate user inputs against any array of requirements so as to ensure accurate recording of entered data by the end-user on the filling side.  
+
+**NOTE**: It is important to remember that regular expressions can validate the *structure* of Strings, Numbers, Dates, etc., but they cannot ensure that this data is factually valid. For example, a regex can ensure that a user's ID number is of the correct format for a given country but it cannot check that this ID number is active or real.
+
+For more information on regular expressions: [Wikipedia](https://en.wikipedia.org/wiki/Regular_expression)  
+For Oracle Java regular expression patterns: [Oracle Documentation](https://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html)
+
+---
+
+### Notes before you start using Regex 
+
+* **Preface Regex with keywords**: In the `Validation Rule` or `Visibility` field, write the following Dialob keywords _first_ : `answer matches` or `answer not matches`. Your Regex will then come _after_ these.
+
+* **Ensure rule evaluates to true**: If a response field should be shown based on a previous answer, the rule must be written to evaluate to `true`. Keep in mind that validation messages will only appear on the filling side when a validation rule returns `true`. Therefore, if a form creator wishes the validation message to appear when the user enters incorrect information, validations must be written in a way so as to return true (i.e. `true` produces the validation message, `false` does not).  
+
+* **Remember to create a validation message**: The validation message field appears above the validation rule field. The validation message is helpful for the end user on the filling side, as it can be used to give additional information to the user to assist in completing a response accurately (if a user entered data in the wrong format, for example, the validation message can alert them to this).  For example, on the filling side, if a response requires that a user enter their VAT number, the validation message can be set to appear if the VAT number is entered in an incorrect format. The message will inform the user that the data entered is incorrect and provide a model for them to follow to ensure that the response fulfils the validation rule for VAT number format.  
+
+
+### How to create a helpful validation message and ensure it appears when you need it
+
+**Question:** `Are you older than 25? Only those 25 and older may participate.`  
+
+**Validation Message:** `"Sorry, you must be 25 or older!"`  
+
+**Validation:** `answer > 25`
+
+_Validation message is triggered._
+
+If the user enters that his age is 50, the validation will evaluate to true, and the validation message will appear, which is clearly not what we want. We want the validation message to appear only if the user's age is under 25, so we need to write the validation in a way that it will evaluate to `true`, given this situation.
+
+To make the validation message appear if a user enters an age less than 25, we need to write the validation in this way:
+
+`answer < 25`  
+
+In this way, if a user enters his age is 18, and because 18 is less than 25, the validation will evaluate to true, and the message will appear, alerting the user that his age is under the threshold.
+
+### Important notes to remember about writing validations with regex {#important-notes}
+
+* `answer not matches` will produce a validation which will return false when the regex matches the input. A return of false will cause the validation message **_not to appear_**.
+
+* `answer matches` will produce a validation which will return true when the regex matches the input. A return of true will cause the validation message to appear.  
+
+* `answer` refers to the user response which is only in scope of the current selected question.  
+  * When using regex, it will be very commonplace to need to refer to an `answer` which is out of scope of the regex itself. To access and work with a different variable, simply use that variable's ID in place of `answer`. For example, instead of `answer not matches "XXX"`, write `text2 not matches "XXX"`.
+* Regex must be surrounded by quotation marks " " as in this example: `answer not matches "xxxxxx"`
+
+---
+
+## How to input Regex into Composer with example use cases 
+
+* [Estonian VAT number validation](#estonian-vat)
+
+* [Finnish ID number validation](#id-number)
+
+* [Phone number validation](#phone-number)
+
+* [Email address validation](#email)
+
+---
+
+### Estonian VAT number validation
+
+**_Example Use Case:_** A form requires that a user input an Estonian VAT number.  
+
+The following regex will check that
+
+* The VAT number entered on the filling side is a correctly formatted Estonian VAT number, which takes the format EE123456789 (EE followed by 9 digits).
+
+`answer not matches "^(EE)?[0-9]{9}"`
+
+#### Composer side
+
+<img width="1592" alt="estonia-vat-validation" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/9204e6f7-8b25-49dd-a42e-c86d5a3ccd62">
+
+#### Filling side
+
+<img width="1080" alt="estonia-vat-validation-filling-side" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/ff763627-ad02-471e-a1ac-41f883d383a0">
+
+**NOTE on writing visibility rules**: If a response field should be shown based on a previous answer, the visibility rule must be written to evaluate to `true`.  
+
+---
+
+### Finnish identification number validation 
+
+**_Example Use Case_** A form requires a user to input a national identification / social security number because the user specified that they are a Finnish citizen.  
+
+The following regex will validate  
+
+* The user input a properly formatted Finnish social security number
+
+`answer not matches "(\d{2})(\d{2})(\d{2})([+-A])\d{3}[0-9A-Z]"`  
+
+Next, Composer will validate that the user-entered social security number is of a valid format and match it against the user-specified citizenship (Finnish) which was selected in the previous question.
+
+#### Composer side  
+
+<img width="1572" alt="national-id" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/8fe6a3df-1713-4174-96d3-801d8ce22461">
+
+#### Filling side
+
+<img width="1084" alt="national-id-filling-side" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/150ec9c7-0529-4599-b72a-2286a3859a36">
+
+---  
+
+### Phone number validation 
+
+**Validating an international number**: The following regex will check that
+
+**_Example Use Case_:** A form requires that a user input an international phone number. 
+
+* The phone number follows [E.123 standards](https://en.wikipedia.org/wiki/E.123) for international telephone number notation
+  * The number is preceeded by a + sign to denote country code
+  * The country code is followed by telephone number
+  * Spaces should separate the country code, area code, and local number
+
+`answer not matches "^\+(?:[0-9] ?){6,14}[0-9]$"`
+
+**Validating a United States number**: The following regex will check that
+
+* The phone number is a valid United States format
+* The number format matches any of these possibilities:
+  * 1234567890
+  * 123-456-7890
+  * 123.456.7890
+  * 123 456 7890
+  * (123) 456 7890
+
+`answer not matches "^\(?([0-9]{3})\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})$"`
+
+**Validating that a country code matches a particular country**: The following regex will check that
+
+* The user entered a three-digit country code
+
+`answer not matches "\d{3}"`
+
+Next, Composer will check that the country code provided matches the country of residence that the user previously specified. For this example, Dialob has been configured to match the country code of Estonia (372).
+
+#### Composer side 
+
+<img width="1571" alt="country-code-validation" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/34e60470-834f-4a30-bdfd-d49c90188104">
+
+#### Filling side  
+
+<img width="1098" alt="country-code-filling-side" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/aca7f4af-a104-41a3-b8b9-f2b75c1e55f1">
+
+---
+
+### Email address validation 
+
+**_Example Use Case:_** A form requires that a user input his/her email address, and the format of the email must be correct to ensure that it is of a valid format before attempting to send an email there.  
+
+The following regex will check that  
+
+* The domain name includes at least one dot  
+* The part of the domain name after the last dot consists of only letters  
+* The domain must consist of two levels (i.e. secondLevel.com or secondLevel.thirdLevel.com)  
+* The top-level domain must consist of two to six letters (A good example is country-specific domain names: .uk, .ee, .us)  
+* Generic top-level domains have between three (.com) and six (.happy) letters  
+
+``answer not matches "^(?i)^[\w!#$%&'*+/=?`{|}~^-]+(?:\.[\w!#$%&'*+/=?`{|}~^-]+)*@(?:[A-Z0-9-]+\.)+[A-Z]{2,6}$"``
+
+**Composer side**
+
+<img width="1573" alt="email-validation" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/28878d73-6a22-406d-b77d-45e24228cf2a">
+
+**Filling side**
+
+<img width="1057" alt="email-validation-filling-side" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/35560500-6e64-44ed-8e92-80ccef0b17ec">
+
+---
+
+### Validating regex against out-of-scope answers 
+
+It is easy to validate regex against previous inputs. Simply replace `answer` with the ID of the question you wish to validate against, then adjust your logic accordingly.  
+
+In this example, we are validating that two user-input emails match.
+
+<img width="1580" alt="email-match1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/33f36149-f043-46db-a2a6-3946ed08e6b5">
+<img width="1575" alt="email-match2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/68480ce8-c2b9-4dbc-87bd-38fe1dfef863">
+<img width="1095" alt="email-match3" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/f9c6c614-3da8-4aae-aa88-29fe45607ca1">
+
+
