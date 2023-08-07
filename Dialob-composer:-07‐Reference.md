@@ -166,15 +166,15 @@ Create the local list of food preferences. Remember that this list is bound to t
 
 Your food preferences list should look something like this:
 
-![Local list of food preferences](reference/food-preferences-local-list.png)
+<img width="968" alt="food-preferences-local-list" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/11ce8565-c4a2-47a0-8466-87a652038aea">
 
 Let's preview the filling side now.
 
-![Local list of food preferences](reference/preview-filling-2lists.png)
+<img width="1116" alt="preview-filling-2lists" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/979cf5f2-d090-4de4-bc36-2b1343902297">
 
 ---
 
-### Step 6: Create a Survey input {#survey}
+### Step 6: Create a Survey input 
 
 Like `Multi-Row` input types, questions involving survey buttons require being placed in their own specific group: `Survey Group` or `Survey Group Vertical`.  In this section, we will create our fourth question: An opinion survey on restaurants.
 
@@ -182,27 +182,27 @@ The first thing you need to do is create a `Survey Group`.
 
 `Add item` --> `Structure` --> `Survey Group`. This will create a single group with as many survey options as needed. The Group Label will be the singular prompt for the user, unifying all of the survey options under one question text.
 
-![Create survey group](reference/create-survey-group.png)
+<img width="1592" alt="create-survey-group" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/5bcf25d5-4186-4820-8b66-2789fed7a0ec">
 
 Next, add the categories for the survey options by selecting `Survey item`.
 
-![Create survey group](reference/create-survey-group2.png)
+<img width="1598" alt="create-survey-group2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/ab3276d5-dd14-4665-8944-263b2739592b">
 
 Note that the number of inputs directly corresponds to the number of survey categories the user will be able to choose from.
 
-![Create survey group inputs](reference/create-survey-group3.png)
+<img width="1595" alt="create-survey-group3" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/1c63b731-b8d7-42b8-8e25-0e43cfc5d45f">
 
 Now that we have the categories, it is time to add the survey buttons themselves. This is done by creating a list. For this question, we will create a local list.  Select the hamburger icon in the top right corner of the group, then select `Options` and `Create local list`.
 
-![Create survey group inputs](reference/survey-group-list.png)
+<img width="938" alt="survey-group-list" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/65e39105-42cb-4952-8fb3-b604430bf105">
 
 This is what we see on the filling side preview:
 
-![Survey group on filling side](reference/survey-group-filling-side.png)
+<img width="1117" alt="survey-group-filling-side" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/58319bba-4b6f-41c7-9c27-c33ddf27443a">
 
 ---
 
-### Step 7: Write simple validation, visibility, and requirement rules {#rules}
+### Step 7: Write simple validation, visibility, and requirement rules 
 
 To create a more dynamic and appropriate user experience, the dialog should be crafted in such a way that it responds to user inputs efficiently and logically. For example, it would not make sense to ask a user about a favourite restaurant if he/she had previously specified that he/she doesn't eat at restaurants. Likewise, if a question asks the user for an email address, and the email address is to be used in the future for sending follow-up emails, it would be reasonable to expect that this field is required to be filled and that the input conforms to valid email address specifications. Validation, visibility, and requirement rules allow you to accomplish these things with ease.  These rules are written in Dialob Expression Language (DEL), a "programming" language so simple that even those who have never touched programming can use it.  It resembles a combination of algebra and the most basic of English grammatical structures.
 
@@ -214,11 +214,11 @@ Before we begin writing rules, however, it is important to understand that there
 
 Below is an example of the rule editor when empty. Nothing appears.
 
-![Inactive rule editor](reference/inactive-rule-editor.png)
+![inactive-rule-editor](https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/3c0b6162-5d4e-4c58-af74-4c4121cd8ea4)
 
 Below is an example of the rule editor when a question is active. You can tell that a question is active if it has a blue highlight above the question text field.  When the question is active, the rule editor appears with the visibility and requirement fields ready for editing.
 
-![Active rule editor](reference/active-rule-editor.png)
+![active-rule-editor](https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/e56c78ee-b1eb-4c5a-8118-effeee427ac4)
 
 **Now that we know where to write and edit rules, from this point forward, please remember that rules demonstrated in the screenshots are created in the manner specified above.**
 
@@ -228,18 +228,17 @@ This is achieved simply by writing `true` in the `Required` field, which you fin
 
 Note that all questions default to `false`, which means that, unless otherwise specified, there is no requirement that questions be answered before completion of the dialog is permitted.
 
-![Adding requirement rule](reference/adding-requirement-rule.png)
-
+<img width="1918" alt="adding-requirement-rule" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/e07fcf33-45e8-4cb6-9ebf-4fe0fbefe413">
 
 Next, after collecting the user's name, it might be nice to collect additional information if the user selects "other" from the favourite food `Choice` drop-down list. However, we did not add the option to select "other" before when we created the original global list. We will edit the global list to add that option, and then we will make a text box response field and set it to be visible if the user selects "other".
 
 First, go up to the top menu bar and select `Lists`. Then, select your global list, `Favourite Foods`.  Adding another option is as simple as clicking the `Add` icon and setting your key-value pair.
 
-![Edit Global List](/reference/edit-global-list.png)
+<img width="1128" alt="edit-global-list" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/7cfe619d-e99c-4921-b947-3b866b990208">
 
 Return to `group1`: Favourite Foods. Click the `Add item` button within the group to add a new input. Select the `Text Box` input type.  The text box question editor will appear at the bottom of the group. If you wish to reorder it and place it after the first `Choice` question, drag it into place from the tree view on the left.
 
-![Adding a text box](reference/add-move-text-box.png)
+<img width="1896" alt="add-move-text-box" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/551f01dc-7b80-4c14-b75c-2a8e085846df">
 
 At this point, we will begin writing a visibility rule. We want to show `textBox1` **only if** a user selects "other" from the drop-down list in the preceeding question.  Using DEL, we will write the following into the `Visibility Rule` field:
 
@@ -247,11 +246,11 @@ At this point, we will begin writing a visibility rule. We want to show `textBox
 
 Breaking it down, this rule is saying that, if the value "other" from the global list is selected in the question whose ID is `list1`, the expression will be `true`, and if this expression is `true`, `textBox1` is shown.  We can also make this a `Required` field.
 
-![Text Box Visibility](reference/text-box-visibility.png)
+<img width="1896" alt="text-box-visibility" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/e252ce6b-a849-488e-b536-897f264ac630">
 
 On the filling side, we see this:
 
-![Text Box Visibility filling side](reference/text-box-visibility-filling.png)
+<img width="1115" alt="text-box-visibility-filling" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/08421c99-ce2c-47ec-975b-a9864f7f788b">
 
 It would be nice if our `textBox1` required the user to submit an input of a certain length so as to ensure a more detailed response. We can write a validation rule to specify the minimum / maximum length of a response.  We will also want to write a validation message, which will appear on the filling side if the user enters data that we don't want to accept, which is specified by our validation rule. The validation message will alert the user that the input is not valid and prompt him/her to re-enter it correctly.
 
@@ -261,15 +260,15 @@ Validations work in this way: Dialob will evaluate the user's inputs against the
 
 Using the `lengthOf( )` function, we tell Dialob to check that the input of the item in parenthesis (in this case, `textBox1`) is less than 25 characters. If the user provides an input of fewer than 25 characters, the validation will evaluate to `true` and the validation message will be shown, prompting the user to continue entering characters, until the user enters more than 25 characters. At that time, the validation will evaluate to `false` and the message will stop being displayed. The form will also be completable, as a form cannot be completed with any outstanding invalid inputs.
 
-![Text Box validation writing](reference/text-box-validation-writing.png)
+<img width="1587" alt="text-box-validation-writing" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/e5ade31c-7167-4fd1-a78b-6b0c851506ed">
 
 On the filling side:
 
-![Text Box with validation on filling side](reference/text-box-filling-side.png)
+<img width="1115" alt="text-box-filling-side" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/a8d5c476-851b-43e4-8880-240c35c0d35e">
 
 ---
 
-### Step 8: Preview your Dialog {#preview}
+### Step 8: Preview your Dialog 
 
 Congratulations! You have now gone through the basic steps in creating a dialog using Dialob Composer. Preview your form to see your end product!
 
