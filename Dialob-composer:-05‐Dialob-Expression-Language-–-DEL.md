@@ -384,3 +384,293 @@ The following example shows a Java regex which validates that an input matches a
 **NOTE**: Why is the validation written as `answer not matches` if we are trying to use a regex to match a pattern?  
 
 When using validations, the logic works opposite to visibility and required logic.  Validations can be thought of as "Answer CANNOT be" whereas visibility and requirement can be thought of as "Answer MUST be".
+
+---
+
+# Introduction to DEL logic rules
+
+## Quick Summary
+
+* Dialob has three types of logic rules:
+  * Validation rules
+  * Visibility rules
+  * Requirement rules
+* Different types of rules are written in different places in Composer
+
+---
+
+## Overview
+
+DEL creates the logic to control the behavior of a dialog via three main control elements (rules): **Visibility**, **Validation**, and **Requirement**.  Combined with Request IDs, DEL logic rules will determine the complexity of the end-user filling experience.
+
+There are three basic types of DEL rules:
+
+* **Visibility logic**: Defines if a given form element (unique request, group of requests or set of groups) is available in a given dialog when compared against a set of user inputs.  
+In other words, visibility logic can be used to decide whether to show or to hide a certain question or group of questions based on a previous answer: E.g. If a user specifies that his/her age is 15, then visibility rules can be set to hide questions about spousal income, and these will not be asked.
+
+* **Required logic**: Defines if a response (user interaction) is required for a given Request. The request must be visible.  
+Required logic can be used in situations where, for example, a question about total household income can be required to be answered if a user's previous answer indicates that he/she is married and both partners work.  
+
+* **Validation logic**: Validates that the user response (user interaction) for a given Request is valid. The request must be visible.
+The current state of Required and Validations is also "monitored" across all visible requests and the online rendering application (UI) is made "aware" if there are Required and / or Validation violations within a visible set of Requests.  
+  * As a basic example, validation logic can be used to require a user to answer a question about his/her age with numbers only. If the user enters a short text or series of letters in the "age" field, the validation logic will catch this mistake and require the user to enter input in the specified correct format: Integer.  Validations are highly-customizable and can be written in a rich and complex manner.
+  * Validation logic can also be written with Java Regular Expressions
+
+**Important notes**:
+
+* When logic rules perform their evaluations, the only outcome that counts is `true`. This means that if expressions do not validate to `true`, then the Visibility, Required, and Validation form control elements will not do anything, as they only operate based on evaluations of `true`. These rule elements will not exist in the context of the form.
+
+* Rules for visibility and requirement are read-only within the question itself. They can be edited by clicking inside a question to make it active and then editing them in the field editor window located at the bottom of the screen. 
+
+---
+
+### Where to write rules
+
+The type of rule will determine where in Composer you need to write it.
+
+* **Visibility Rule**: 
+  * For individual responses, the visibility rule is written directly into the response itself
+  * For list items, the visibility rule is written at the bottom of the Lists window
+
+* **Requirement Rule**: This is written in the rule editor window at the bottom of the Composer screen.
+
+* **Validation Rule**: This is written in the rule editor window at the bottom of the Composer screen. 
+
+To write Requirement and Validation rules in the editor window, click on the response that you wish to edit. This will make the response the currently active item.  The rule editor at the bottom of the screen will then be populated with the Requirement and Validation rule editing fields. 
+
+On the actual response level, Requirement and Validation rules are read-only.
+
+See example:
+
+<img width="1886" alt="rule-editor" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/d94d0083-0e95-4e31-a218-58feb7b52f36">
+
+---
+
+# Language Keywords
+
+## Quick Summary
+
+* Dialob Expression Language (DEL) comes with built-in keywords to specify languages for localisation purposes
+* Languages can be specified by using this syntax: `language = 'fi'` (Language is Finnish), where `fi` is the two-letter language code
+
+---
+
+## Overview  
+
+It is possible to show and/or hide different language fields and note outputs on the filling side based on the currently active language of a filling session. For example, you may want certain inputs to appear based on the form user's active language: If a client is using the English version of a form, but the client's active language is Finnish, it is possible to set outputs to appear, in Finnish. These Finnish outputs will only appear for Finnish-language users of this form and will be invisible to everyone else.
+
+Using the ISO 639-1 standard, two-character language codes can be specified, which store the language that the current Dialob session is using. The `language` keyword can be used to write logic rules based on language. A list of two-character language codes [can be found here](https://www.wikimass.com/html/language-code).
+
+---
+
+## Example of the language keyword in use
+
+In DEL, a language is designated with the keyword `language` followed by **equal to** `=` operator  or **not equal to** `!=` operator and completed with the two-character abbreviation.
+
+Example:
+
+`language = 'xx'`
+
+Language specification is written into the visibility or required fields as an expression seen below:
+
+`language = 'fi'` (Language is Finnish)  
+`language != 'en'` (Language is not English)
+
+**Example**
+
+A form has two languages for the filling side: Finnish and English, depending on the client/user needs. Depending on the currently-displayed language of the form, note outputs will appear in Finnish or English.
+
+<img width="1912" alt="language-fi" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/2e2d576a-aa95-4543-971e-e2bf5f0ba828">
+
+On the filling side, the note specified to appear if the form language is set to Finnish is displayed.
+
+<img width="1907" alt="languages-visibility" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/8e311c75-e25e-4b7e-816c-037b8b5a31c9">
+
+---
+
+# Time and Date: Keywords and functions
+
+## Quick Summary
+
+* Time and date types can be used to calculate durations, perform mathematical operations on time, and validate times in relation to each other
+* Example use cases of Time and Date keywords and functions can be found on this page.
+  * Calculating a time duration in hours, minutes, seconds
+  * Returning the difference between different times in hours and minutes
+  * Checking that one time is earlier or later than another time
+  * Calculating a date period in years, months, days
+  * Building logic to add or subtract years, months, or days
+  * Validating that one date has occurred before or after another date
+
+---
+
+## Overview  
+
+**Time and date keywords** can be used to write logic connected to the following:
+
+* **Time durations** (time in hours, minutes, seconds)
+* **Date periods** (time in months, days, years)
+
+
+**Time and date functions** can be used to return the system time and date to write logic in connection with the current time and date.
+
+The `today()` function returns the system date in MM/DD/YY format.  
+The `now()` function returns the system time in 12-hour format (hh:mm AM/PM): For example 8:58 AM.
+
+---
+
+### Time and date keywords and functions overview table
+
+| Time in Years, Months, Weeks, Days    |  Time in Hours, Minutes, Seconds  |
+|---------------------------------------|-----------------------------------|
+| `day`                                 |  `hour`                           |
+| `days`                                |  `hours`                          |
+| `week`                                |  `minute`                         |
+| `weeks`                               |  `minutes`                        |
+| `year`                                |  `second`                         |
+| `years`                               |  `seconds`                        |
+| `today()`                             |  `now()`                          |
+
+
+---
+
+### Time type reserved words
+
+Time type reserved keywords work in the same way as Date type reserved words; accordingly, they can be used for the following functionalities:
+
+* Calculating and returning a duration of a time period between times in hours, minutes, and seconds
+
+* Building logic to perform mathematical operations on time such as adding time in hours or subtracting time in minutes
+
+* Building logic to validate that one time is earlier or later than another time
+
+Date type words are frequently used in combination with the `now()` function.
+
+**Basic operations**:  
+
+* [Time] **-** or **+** [Time] => [Duration]. Outcome is in the format "PT**hh**H**mm**M**ss**S" , "PT12H34M55S" where:
+  * **P** marks that this is a period of time
+  * **T** marks that the type of period is time
+  * **hh** is the difference in hours
+  * **mm** is the difference in minutes
+  * **ss** is the difference in seconds
+
+* [Time] **-** or **+** [Duration] => [time]. The outcome of time format is "hh:mm:ss"
+
+For example, we will calculate the duration of a workday. The following will return the difference between two times, `time1` and `time2`, in Hours, Minutes, and Seconds in the PT**hh**H**mm**M**ss**S format:
+
+**Expression variable ID**: `{durationOfWorkday}`  
+**Expression variable value**: `time2 - time1`  
+**Times used for comparison**: `time1 = 08:00` and `time2 = 17:15`  
+**Note output text**: `Your workday is {durationOfWorkday} long.`  
+**Return**: `Your workday is PT9H15M long.`
+
+*In other words, this return value says that the time difference between time1 and time2 is a **Period** of **Time** of 9 **H**ours, 15 **M**inutes.*
+
+**Time duration** can be used also to build logic with the following notation:  
+`8 hours + 30 minutes + 22 seconds`
+
+Using **Time** type examples: 
+
+`question1 > "05:00"`  
+Is true if *question1* is later than "05:00" (5 am).
+
+`question1 + 2 hours + 30 minutes > "18:30"`  
+Is true if *question1* is no earlier than "17:00".
+
+**Example 3**: Checking one time against another time, validating that one is later than the other by a certain number of hours and minutes.
+
+---
+
+### Date type reserved words 
+
+Date type reserved keywords can be used for the following functionalities:
+
+* Calculating and returning a duration of a time period between dates in years, months, and/or days
+
+* Building logic to perform mathematical operations on dates such as adding time in months or subtracting time in days
+
+* Building logic to validate that one date is earlier or later than another date
+
+Date type words are frequently used in combination with the `today()` function.
+
+## Calculating date periods
+
+**Basic operations**:  
+
+* [Date] **-** or **+** [Date] => [Period]. The period format is "P**y**Y**m**M**d**D" where:
+
+  * **P** marks that this type is a period of time
+  * **y** is the difference in years  
+  * **m** is the difference in months
+  * **d** is the difference in days
+
+* [Date] **-** or **+** [Period] => [Date]. Outcome is in the format "yyyy-mm-dd".
+
+For example, the following will return the difference between two dates, `date1` and `date2`, in Years, Months, and Days in the P**y**Y**m**M**d**D format:
+
+**Expression variable ID**: `{timeDifference}`  
+**Expression variable value**: `date2 - date1`  
+**Dates used for comparison**: `date1 = 05/11/2005` and `date2 = 10/24/2020`  
+**Note output text**: `The time difference between date1 and date2 is {timeDifference}`  
+**Return**: `The time difference between date1 and date2 is P15Y5M13D`
+
+*In other words, this return value says that the time difference between these two dates is a **Period** of 15 **Y**ears, 5 **M**onths, and 13 **D**ays.*
+
+### Building logic to add or subtract years, months, or days 
+
+**Date period** can also be used to build logic with the following notation:  
+ `1 years + 3 months + 14 days`
+
+### Validating that one date has occurred before or after another date 
+
+`question1 > "2005-01-01" `  
+Is true if question1 is later than the 1st of January, 2005.
+
+`question1 + 4 years < "2005-01-01" `  
+Is true if *question1 + 4 years* is earlier than the 1st of January, 2005.  
+
+For example, if the answer to `question1` is "2000-01-01", then this would evaluate to true, as `question1 + 4 years`  would evaluate to "2004-01-01", which is earlier than "2005-01-01".
+
+`question1  - "2005-01-01" > 1 year + 2 months + 10 days`  
+Is true if *question1* is later than "2006-03-12".
+
+`question1  in ("2005-01-01",  "2006-01-01", 2007-01-01")`  
+Is true if *question1* is one of following dates: "2005-01-01", "2006-01-01" or "2007-01-01".
+
+**Example 1**: Validating that, as of today's date, a client's age is at least 18 years old.
+
+1. Add a new date input to capture client's birthdate.
+2. Create expression variable for output: `today() > date3 + 18 years`. This will trigger the validation message if the client's date of birth is 18 years earlier than today's date.
+3. Add an output `note` and insert the expression variable along with some contextual information:
+
+```Markdown
+Customer birthdate is {date3}
+
+Customer must be at least 18 years old to purchase this product.
+
+Possibility to sell product to this customer is {isOver18}.
+```
+
+4. Preview behaviour on filling side
+
+<img width="1131" alt="date-expression-variable2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/e04f5c6f-d598-41c7-ab82-e6d97fcf8ddd">
+
+<img width="1582" alt="date-expression-variable1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/fa8f07de-59b4-4bdf-bac9-8fd76d12a5f8">
+
+**Example 2**: Validating that an entered date is both in the past and one day ago (checking for yesterday's date)
+
+1. Create two inputs of type `Date`. date1 is for today's date, date2 is for yesterday's date.
+2. Write your validation rule and validation message in date2.
+
+**Validation message**: "Yesterday's date must be in the past, and it can only be one day ago!"  
+**Validation rule**: `date2 <= date1 or date2 - date1 != 1 day`  
+
+3. Preview and test.
+
+Composer side
+
+<img width="1593" alt="date-validation" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/3fb0421c-06ea-466e-8392-8f7590c2426b">
+
+Filling side preview
+
+<img width="1151" alt="date-validation2-2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/1ecbd52e-6711-4273-879c-67bc64157e1d">
