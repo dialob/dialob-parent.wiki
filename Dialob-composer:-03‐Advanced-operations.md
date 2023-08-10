@@ -41,7 +41,7 @@ Lists are **key**-_value_ pairs (**id**-_list_Item_) that are used to populate d
 * The rule is edited at the bottom of the list window.
 * Visibility rules can refer to ANY response ID in the Dialog except for attributes inside of a multi-row element.
 
-For more information on writing visibility rules, see [Writing visibility and requirement rules](#003_dialob_expression_language:_DEL/010_writing_visibility_and_requirement_rules)
+For more information on writing visibility rules, see [Writing visibility and requirement rules](#003_dialob_expression_language_DEL/010_writing_visibility_and_requirement_rules)
 
 <img width="1125" alt="list-visibility1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/2cd617e7-6def-47d1-84a7-497e10412359">
 
@@ -245,7 +245,7 @@ A valueset is the key-value pair for a list item (unique id + item text/descript
 
 <img width="809" alt="valueset" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/fe33fb4a-2480-483b-b228-a15b8a8dc325">
 
-### Localisation and valuesets{#localisation}
+### Localisation and valuesets
 
 Valuesets created via CSV files can be localised for a particular language, simply by adding additional columns with headers designating the language of that item using two-letter language codes. This localisation is explained in greater detail in the next section: _Required CSV format_.
 
@@ -689,15 +689,6 @@ Finally, on the filling side, this is the output:
 * To use a variable within a note: ID must be surrounded by curly braces. For example: ` {addAges}`
 * To use a variable within a response field: ID must be surrounded by curly braces. For example: ` {addAges}`
 * To use a variable within a logic rule/expression: Write variable name without curly braces. For example: `addAges`
-
-
----
-
-## Example basic use cases 
-
-[Using context variables to pre-fill default data in a question](#pre-fill)  
-[Using context variables to initialise a filling session with pre-defined data](#initialise-session)  
-[Using expression variables to create a function to add two numbers together](#expression-variable-function)  
 
 ---
 
