@@ -33,7 +33,7 @@ Let's see an example:
 In this sentence, _customer_ is the subject, and _is_ is the verb. In Dialob, you will be writing expressions both similar and more complex than this, which will comprise the core of your form logic.  So, let's "translate" this English sentence into DEL to see what it looks like. 
 
 For one of our form questions, we need to validate that a customer is at least 21 years of age, because if he/she is younger than 21, we cannot sell certain products. In DEL, you can write this expression as follows:
-#/003_dialob_expression_language:_DEL/004_overview-_functions_and_reserved_words)
+#/003_dialob_expression_language_DEL/004_overview-_functions_and_reserved_words)
 `customerAge >= 21`
 
 In this example, `customerAge` is the Request ID (subject), `>=` is the logical operator (verb), and "21" is the value that we are to validate against.  We will revisit these terms shortly.
