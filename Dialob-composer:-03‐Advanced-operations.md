@@ -31,7 +31,7 @@ Lists are **key**-_value_ pairs (**id**-_list_Item_) that are used to populate d
 
 * **Name** is the name of the list itself and is used by the form creator on the Composer side to identify the list.
 * **Key** is the request ID and must be manually created by the form creator (at this time, list keys are not auto-generated). Keys must follow the [Request ID rules](#request-ids-and-rules-for-writing-them) for creation of IDs.
-[test](#02‐basic-operations#group-general)
+[test](#02‐basic-operations)
 * **Text** is the actual words / sentences / numbers that the form filler will see when selecting an item from the list.
 
 ---
