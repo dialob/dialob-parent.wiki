@@ -853,13 +853,13 @@ In this way, if a user enters his age is 18, and because 18 is less than 25, the
 
 ## How to input Regex into Composer with example use cases 
 
-* [Estonian VAT number validation](#estonian-vat)
+* [Estonian VAT number validation](#estonian-vat-number-validation)
 
-* [Finnish ID number validation](#id-number)
+* [Finnish ID number validation](#finnish-identification-number-validation)
 
-* [Phone number validation](#phone-number)
+* [Phone number validation](#phone-number-validation)
 
-* [Email address validation](#email)
+* [Email address validation](#email-address-validation)
 
 ---
 
