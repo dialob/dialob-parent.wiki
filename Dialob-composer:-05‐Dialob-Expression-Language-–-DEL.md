@@ -60,8 +60,8 @@ A DEL expression can have several basic parts:
 * [Reserved word](https://www.bouraspage.com/repository/algorithmic-thinking/what-are-reserved-words)
 * [Function](https://www.makeuseof.com/what-is-a-function-programming/)
 
-[List of Dialob Expression Language Operators](https://github.com/digiexpress-io/digiexpress-parent/wiki/Dialob-composer:-05%E2%80%90Dialob-Expression-Language-–-DEL#del-operators)  
-[Overview of Dialob Expression Language Functions and Reserved Words](#003_dialob_expression_language/004_overview-functions_and_reserved_words)  
+[List of Dialob Expression Language Operators](#del-operators)  
+[Overview of Dialob Expression Language Functions and Reserved Words](#del-functions-and-reserved-words)  
 
 In the following expression, we can see three of these elements:
 
@@ -735,7 +735,7 @@ See these examples below:
 * Requirement rules determine whether a question must be answered before proceeding to the next page or completing the form.
 * Each page, group, list item, and question can have maximum of **one** visibility rule.
 * Each page, group, list item, and question can have **multiple** requirement rules.
-* For further examples of visibility rules in a list, see [Setting visibility rules for list items](#001_advanced_operations/000_lists/list-visibility)
+* For further examples of visibility rules in a list, see [Setting visibility rules for list items](https://github.com/digiexpress-io/digiexpress-parent/wiki/Dialob-composer:-03%E2%80%90Advanced-operations#setting-visibility-rules-for-list-items)
 
 ---
 
@@ -781,7 +781,7 @@ When considering how to write visibility and requirement rules to be triggered a
 
 In this case, text2 will only be a required field if the response to boolean1 in the previous field is `true`. 
 
-See more about visibility rules in a list: [Setting visibility rules for list items](#001_advanced_operations/000_lists/list-visibility)
+See more about visibility rules in a list: [Setting visibility rules for list items](https://github.com/digiexpress-io/digiexpress-parent/wiki/Dialob-composer:-03%E2%80%90Advanced-operations#setting-visibility-rules-for-list-items)
 
 ---
 
