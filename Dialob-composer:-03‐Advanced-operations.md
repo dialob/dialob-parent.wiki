@@ -273,7 +273,7 @@ The example below follows these rules. It contains three columns:
 
 * Empty rows are ignored
 * The order of entries in the file is retained
-* All **defined** languages on a form are imported. This means that, if your target form doesn't support the language specified in the CSV file, the values will remain hidden.  In practice, for example, if you specify Estonian language valuesets like we did above, but your form doesn't have Estonian language translations enabled, the values in the "et" column will not appear in your Lists, nor will they be accessible until you define the Estonian language and reupload your CSV.  Defining a language for your form is as simple as going to the [Translations](#001_advanced_operations/002_translations) feature in the top menu bar and activating your desired language.
+* All **defined** languages on a form are imported. This means that, if your target form doesn't support the language specified in the CSV file, the values will remain hidden.  In practice, for example, if you specify Estonian language valuesets like we did above, but your form doesn't have Estonian language translations enabled, the values in the "et" column will not appear in your Lists, nor will they be accessible until you define the Estonian language and reupload your CSV.  Defining a language for your form is as simple as going to the [Translations](#localisation) feature in the top menu bar and activating your desired language.
 
 _To avoid this issue, be sure to activate your desired languages via the Translations modal **before** uploading your CSV file._
 
@@ -347,7 +347,7 @@ Append your list to a choice or multi-choice input type, write your question, an
 
 ### Important notes and troubleshooting multi-language list-building with CSV
 
-* To ensure that all of your CSV's languages are recognised and added to your form upon upload, supported form languages **must be created** via the [Translations](#001_advanced_operations/002_translations) feature **BEFORE** you upload your CSV file!  
+* To ensure that all of your CSV's languages are recognised and added to your form upon upload, supported form languages **must be created** via the [Translations](#localisation) feature **BEFORE** you upload your CSV file!  
 * This means the following: Composer will ignore the values of a CSV file associated with a language that has not been defined in Composer prior to CSV upload.  
 * If you forget to activate a desired language prior to CSV upload, or you just wish to add support for other languages after the initial upload, activate the desired language via the Translation function and **reupload your list.**
 * When looking at your list in the Lists window, you will see only the values associated with the currently active language in Composer. Changing the active language will change the values in the list to the specified language.  
