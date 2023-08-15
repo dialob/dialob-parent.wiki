@@ -382,8 +382,8 @@ Simply click on the download icon in the top right of the Composer window.
 * Built-in languages include English, Estonian, Finnish, and Swedish. Additional language support can be added according to your needs.
 * If you start a filling session with incomplete translations, the untranslated items will not appear!
 * There are two modes to use when creating/activating a new language: 
-  * [Create Empty](#empty)
-  * [Copy from Active](#active)
+  * [Create Empty](#create-empty)
+  * [Copy from Active](#copy-from-active)
 * Test your translations on the filling side by changing the active language either via the Translation window OR via the language dropdown in the Composer upper menu
 
 ---
