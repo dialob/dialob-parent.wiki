@@ -41,7 +41,7 @@ Lists are **key**-_value_ pairs (**id**-_list_Item_) that are used to populate d
 * The rule is edited at the bottom of the list window.
 * Visibility rules can refer to ANY response ID in the Dialog except for attributes inside of a multi-row element.
 
-For more information on writing visibility rules, see [Writing visibility and requirement rules](#003_dialob_expression_language_DEL/010_writing_visibility_and_requirement_rules)
+For more information on writing visibility rules, see [Writing visibility and requirement rules](https://github.com/digiexpress-io/digiexpress-parent/wiki/Dialob-composer:-05%E2%80%90Dialob-Expression-Language-–-DEL#visibility-and-requirement-rules)
 
 <img width="1125" alt="list-visibility1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/2cd617e7-6def-47d1-84a7-497e10412359">
 
