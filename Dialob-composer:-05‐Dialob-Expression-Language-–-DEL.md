@@ -32,9 +32,7 @@ Let's see an example:
 
 In this sentence, _customer_ is the subject, and _is_ is the verb. In Dialob, you will be writing expressions both similar and more complex than this, which will comprise the core of your form logic.  So, let's "translate" this English sentence into DEL to see what it looks like. 
 
-For one of our form questions, we need to validate that a customer is at least 21 years of age, because if he/she is younger than 21, we cannot sell certain products. In DEL, you can write this expression as follows:
-#/003_dialob_expression_language_DEL/004_overview-_functions_and_reserved_words)
-`customerAge >= 21`
+For one of our form questions, we need to validate that a customer is at least 21 years of age, because if he/she is younger than 21, we cannot sell certain products. In DEL, you can write this expression as follows: `customerAge >= 21`
 
 In this example, `customerAge` is the Request ID (subject), `>=` is the logical operator (verb), and "21" is the value that we are to validate against.  We will revisit these terms shortly.
 
@@ -57,12 +55,12 @@ Here, `question1 < 25` is the "if" part of the DEL expression. The "then" part i
 
 A DEL expression can have several basic parts:
 
-* [Request ID](#001_advanced_operations/005_requests_and_ids) or reference to a request ID (not required to be used in `Required` fields)
+* [Request ID](https://github.com/digiexpress-io/digiexpress-parent/wiki/Dialob-composer:-03%E2%80%90Advanced-operations#request-ids-and-rules-for-writing-them) or reference to a request ID (not required to be used in `Required` fields)
 * [Logical operator](https://endjin.com/blog/2013/07/learning-to-program-a-beginners-guide-part-eight-working-with-logic)
 * [Reserved word](https://www.bouraspage.com/repository/algorithmic-thinking/what-are-reserved-words)
 * [Function](https://www.makeuseof.com/what-is-a-function-programming/)
 
-[List of Dialob Expression Language Operators](#003_dialob_expression_language/001_del_operators)  
+[List of Dialob Expression Language Operators](https://github.com/digiexpress-io/digiexpress-parent/wiki/Dialob-composer:-05%E2%80%90Dialob-Expression-Language-–-DEL#del-operators)  
 [Overview of Dialob Expression Language Functions and Reserved Words](#003_dialob_expression_language/004_overview-functions_and_reserved_words)  
 
 In the following expression, we can see three of these elements:
