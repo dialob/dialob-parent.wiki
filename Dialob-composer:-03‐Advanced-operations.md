@@ -516,7 +516,7 @@ See example below of a request type, request meta data, and a validation rule:
 
 <img width="1583" alt="request-id-example" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/ccf42be4-df8b-4bef-ad5f-94700d836120">
 
-DEL also allows the defining of variables without binding to a Request, for example, [context variables](https://docs.dialob.io/dialob-variables/), and it also permits the creation of new types of variables.
+DEL also allows the defining of variables without binding to a Request, for example, [context variables](#custom-variables-and-expressions), and it also permits the creation of new types of variables.
 
 ---
 
