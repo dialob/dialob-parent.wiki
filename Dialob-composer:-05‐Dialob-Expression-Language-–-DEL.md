@@ -839,7 +839,7 @@ To make the validation message appear if a user enters an age less than 25, we n
 
 In this way, if a user enters his age is 18, and because 18 is less than 25, the validation will evaluate to true, and the message will appear, alerting the user that his age is under the threshold.
 
-### Important notes to remember about writing validations with regex {#important-notes}
+### Important notes to remember about writing validations with regex 
 
 * `answer not matches` will produce a validation which will return false when the regex matches the input. A return of false will cause the validation message **_not to appear_**.
 
