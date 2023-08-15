@@ -235,7 +235,7 @@ Uploading CSV files is a quick and easy way to create list valuesets with locali
  
 You can also download any list valuesets as a CSV file.
 
-**NOTE**: If you plan to use CSV files for multi-language valueset creation, first check out [Important notes on list-building with localisations in CSV](#multilanguage)
+**NOTE**: If you plan to use CSV files for multi-language valueset creation, first check out [Important notes on list-building with localisations in CSV](#important-notes-and-troubleshooting-multi-language-list-building-with-csv)
 
 ---
 
