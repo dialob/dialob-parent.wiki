@@ -2,7 +2,6 @@
 
 [Learn about the Dialob Platform and Architecture](#about)  
 [Read about Dialob features](#features)  
-[Visit dialob.io](http://www.dialob.io)
 
 
 ---
