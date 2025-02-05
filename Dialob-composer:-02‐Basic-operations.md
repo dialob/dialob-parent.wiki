@@ -29,12 +29,15 @@ Before you can begin creating your form's content, you need to create a page to 
 
 When you first create a new form, you will need to add your first page by clicking the 'add' button in the top right corner.
 
-<img width="1920" alt="new-page" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/98fefcf1-6378-45bc-98e0-e436c3fc86d8">
+<img width="1920" alt="new-page" src="https://github.com/user-attachments/assets/2ddbb06a-c508-40cd-81b7-2a4dda001b7f" />
+
 
 
 Now, you can begin to populate your empty page with items.
 
-<img width="1920" alt="new-page2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/577ac8e6-fabf-4774-a4e4-d0e6aa299259">
+
+<img width="1920" alt="new-page2" src="https://github.com/user-attachments/assets/88b0c706-29e4-4e24-886d-e33cf449ab3e" />
+
 
 Note that page logic can contain only visibility rules.
 
@@ -96,7 +99,8 @@ A multi-row group can contain any combination of different inputs.
 
 To create a group, click 'Add item / Structure' buttons at the bottom left corner of the page or an existing group. Then, select the type of group to create.
 
-<img width="1920" alt="create-group" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/ad724c43-da0a-467f-bdc0-8f3ee1c23331">
+<img width="1920" alt="create-group" src="https://github.com/user-attachments/assets/1ac8f0ed-0190-4341-8222-14f71db45598" />
+
 
 ---
 
@@ -104,7 +108,8 @@ To create a group, click 'Add item / Structure' buttons at the bottom left corne
 
 To delete a group, click the hamburger icon in the top right corner of the group, and select 'Delete'.
 
-<img width="1920" alt="delete-group" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/f11b07df-a699-49dd-93b2-900c2ece9918">
+<img width="1920" alt="delete-group" src="https://github.com/user-attachments/assets/f3498496-2925-43db-9f8e-58afa35236bc" />
+
 
 ---
 
@@ -133,12 +138,12 @@ There are two ways to add a new item:
 
 Using the 'Add Item' button at the bottom left corner of a group will create a new item within that particular group. See example below:
 
-<img width="1920" alt="add-item" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/ea717281-e891-4285-9d21-dc4ef18fbf3f">
+<img width="1920" alt="add-item" src="https://github.com/user-attachments/assets/2be17ee7-2f2b-4c63-92fa-4ffa9ae86591" />
 
+Select text input type and write a label by clicking on the label field, which will open the item editing dialog, where you can enter localized text.
 
-Select text input type and write a label.
+<img width="1920" alt="add-item2" src="https://github.com/user-attachments/assets/21112ff8-0826-47c3-9a5e-d2a66dddd131" />
 
-<img width="1920" alt="add-item2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/fba8bb51-3921-44a3-a9a8-5e1019e0d809">
 
 On the filling side, we see that our text input with the label "I am inside group 1" appears within group1.
 
@@ -153,11 +158,13 @@ Creating a new item with the hamburger icon + "Insert New" from **within a group
 
 First, we add an input of type `text`.
 
-<img width="1920" alt="insert-new" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/2a79ade8-34b0-44c4-884e-9683cba04876">
+<img width="1920" alt="insert-new" src="https://github.com/user-attachments/assets/6c617926-d8bb-410b-a15f-7ae7eea5a197" />
+
 
 We add a label to `text1`.
 
-<img width="1920" alt="insert-new2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/a7a13562-b943-45ae-aa46-80d1e0ef56e3">
+<img width="1920" alt="insert-new" src="https://github.com/user-attachments/assets/51e825fe-b348-445c-91f9-0a324144bb40" />
+
 
 On the filling side, we see that the `text1` with the label "I am outside of group 1" appears outside of Group1 but still inside Page1.
 
@@ -239,6 +246,33 @@ Note text can be styled with Markdown. [Markdown Syntax Guide](https://www.markd
 
 ---
 
+# Editing items
+
+## Quick Summary
+
+* To edit an item, click on the hamburger menu and select "Options", this will open the item editing dialog, which is the central place for any edits.
+* The item editing dialog is where you can edit the localized labels, descriptions, rules, and other item-specific settings.
+
+---
+
+## Overview
+
+The dialog is organized into tabs, each of which contains a different set of settings for the item. The tabs are as follows:
+ - **Label**: This is where you can edit the localized labels for the item. The labels are written in Markdown, which allows for simple text formatting. You can preview the formatted text by clicking the "Preview" button.
+  - **Description**: This is where you can add a description to the item. The description is also written in Markdown.
+  - **Rules**: This is where you can add visibility and/or requirements rules to the item. Visibility rules determine when the item is shown to the user and requirement rules determine when the item is required to be filled out. The rules are written in Dialob Expression Language (DEL). Default value for the item can also be set here.
+  - **Validations**: This is where you can add validation rules to items. Validation rules determine whether the user's input is valid. The rules are written in DEL, and can have a custom validation message (also localized as labels and descriptions). Only available for input types.
+  - **Choices**: This is where you can add a local list or link a global list to the item. The list is used to populate the item with choices for the user to select from. Choices are localized, and can be reordered by dragging and dropping them. Only available for choice and survey group types.
+  - **Properties**: This is where you can set the properties of the item, that are used to customize the filling side behaviour.
+
+The header of the dialog shows the item ID, which can be modified by clicking the "Edit" icon. The header also shows the type of the item and, where applicable, a dropdown menu to switch between different types.
+
+
+<img width="1400" alt="item-edit-dialog" src="https://github.com/user-attachments/assets/f2357789-31aa-4dac-9b33-6f266964021e" />
+
+
+---
+
 # Reordering items
 
 
@@ -259,7 +293,7 @@ To rearrange your form items, simply click on them in the tree view, and then dr
 
 ## Example of the tree view
 
-<img width="504" alt="tree-view1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/ae39c491-e097-40e7-a773-26dd3933e495">
+<img width="1468" alt="tree-view" src="https://github.com/user-attachments/assets/625d4d77-76f0-460d-b861-823206cc9914" />
 
 ---
 
@@ -283,5 +317,5 @@ To activate Preview Mode, simply click "Preview" in the upper right corner of th
 
 ---
 
-<img width="534" alt="preview1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/b2e9585f-5a86-4d46-ae89-2d77a0405a35">
+<img width="1468" alt="preview" src="https://github.com/user-attachments/assets/da25125b-eb7a-4ac5-b0c7-f26a7b2a40dc" />
 
