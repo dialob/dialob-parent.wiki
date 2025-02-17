@@ -5,7 +5,7 @@
 * Lists
   * are **key**-_value_ pairs (**id**-_list_Item_) 
   * are used to populate drop-down menus, choice selections, and create survey button options
-  * can have visibility rules, which are created via the Lists window
+  * can have visibility rules (local lists only)
   * used in combination with Choice or Multi-choice types must be inserted **at the response level**.
   * used in combination with Survey Group or Vertical Survey Group must be inserted **at the group level**.
 
@@ -31,22 +31,10 @@ Lists are **key**-_value_ pairs (**id**-_list_Item_) that are used to populate d
 
 * **Name** is the name of the list itself and is used by the form creator on the Composer side to identify the list.
 * **Key** is the request ID and must be manually created by the form creator (at this time, list keys are not auto-generated). Keys must follow the [Request ID rules](#request-ids-and-rules-for-writing-them) for creation of IDs.
-* **Text** is the actual words / sentences / numbers that the form filler will see when selecting an item from the list.
+* **Text** is the actual words / sentences / numbers that the form filler will see when selecting an item from the list. Text is localized, meaning that you can create lists in multiple languages.
 
----
+<img width="1468" alt="03-01" src="https://github.com/user-attachments/assets/8d353fa5-c994-4859-92fd-f0b187151254" />
 
-### Setting visibility rules for list items
-
-* To write a visibility rule, click the "eye" icon to the left of the item's key. A gray eye indicates that no rule exists, whereas a black eye indicates that a rule does exist.
-* The rule is edited at the bottom of the list window.
-* Visibility rules can refer to ANY response ID in the Dialog except for attributes inside of a multi-row element.
-
-For more information on writing visibility rules, see [Writing visibility and requirement rules](https://github.com/digiexpress-io/digiexpress-parent/wiki/Dialob-composer:-05%E2%80%90Dialob-Expression-Language-–-DEL#visibility-and-requirement-rules)
-
-<img width="1125" alt="list-visibility1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/2cd617e7-6def-47d1-84a7-497e10412359">
-
-
-**NOTE:** Next to the list name, you can utilise the "Users" option as a quick way to see how many responses are using this list and to identify unused lists.
 
 ---
 
@@ -58,7 +46,21 @@ Local lists are created **at the response level** or **at the group level**.
 
 * `Survey Group` and  `Survey Group (Vertical)` local lists are created at the group level.
 
-Click the hamburger icon in the top-right corner of the response editor. Then select "Options". Select "Create new local list".  The process of creating a local list is identical to that of a global list.  The new local list will automatically be inserted into the question once "OK" is selected.
+Click the hamburger icon in the top-right corner of the response editor. Then select "Options", which will open a dialog that is the central place for any edits. Navigate to the "Choices" tab and select "Create local list".
+
+<img width="1468" alt="03-02" src="https://github.com/user-attachments/assets/85dd2dac-9f98-4d30-9180-9b7f52994857" />
+
+---
+
+### Editing lists
+
+Lists are shown as expandable rows, and when expanded the list items can be edited - namely the key, the localized text, and in case of local lists the visibility rules. If a visibility rule is present the eye icon will be blue, otherwise gray. Value sets for lists can also be downloaded as csv, edited, and then uploaded back to the list - this can be useful for long lists or when working with multiple languages.
+
+<img width="1400" alt="03-03" src="https://github.com/user-attachments/assets/cfa864b1-d451-4fed-b45e-2f932d5df083" />
+
+For global lists, the name of the list is also editable. The header of the global list editing dialog also shows the users of the list, and the items using the list can be navigated to from the dropdown.
+
+<img width="895" alt="03-04" src="https://github.com/user-attachments/assets/3c7a731e-e9aa-4f35-97e7-b8717874c9af" />
 
 ---
 
@@ -71,24 +73,20 @@ Lists used in combination with `Survey Group` or `Vertical Survey Group` must be
 The following screenshots demonstrate how to use a list in a Choice or Multi-Choice response type:
  
 1. To use a list in a `Choice` or `Multi-choice` response, insert the list **at the response level**. Create a group, then create a response of type `Choice` or `Multi-choice` within that group.
-2. Click the hamburger icon in the top-right corner of the response editor. Then select Options. Select the desired list.
+
+<img width="1468" alt="03-05" src="https://github.com/user-attachments/assets/c7818fb6-8095-4bb1-8d8d-0d1060578e73" />
+
+2. Click the hamburger icon in the top-right corner of the response editor. Then select "Options" and navigate to the "Choices" tab. Select the desired list from a list of global lists, or create a local list.
+
+<img width="1468" alt="03-06" src="https://github.com/user-attachments/assets/8bda44aa-69f8-46a5-9423-6dcad5d94ab4" />
+
 3. Preview the filling side.
-
-<img width="1615" alt="list4" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/36ab3804-0088-40cc-a96b-b7dfa86060cb">
-
-**Click the hamburger icon in the top-right corner of the response editor. Then select Options. Select the desired list.**
-
-<img width="1611" alt="list5" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/f70f5f44-16ed-464b-92b1-b4103e61e1ca">
-
-**Insert the list at the response level. To do this, create a group, then create a response of type Choice or Multi-choice within that group. Finally, select and insert the list.**
-
-<img width="943" alt="list6" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/84a5e920-80af-4962-9cc8-45c20ebf8a47">
-
-**Preview the filling side.**
 
 <img width="1139" alt="list7" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/33a0eb5c-8526-460a-bf05-96af049f8200">
 
-**NOTE**: There is currently no external or visual indication that a response has a list attached to it. To check whether a response has a list bound to it, click the hamburger icon, then "Options".
+**NOTE**: If there is a list attached to an item, there will be an indicator icon, also differentiating between global and local lists. Also note that local lists can be converted to global lists and vice versa.
+
+<img width="1152" alt="03-07" src="https://github.com/user-attachments/assets/ceb4ff3f-4120-41fb-b11f-4cc97ad6e339" />
 
 ---
 
@@ -105,30 +103,22 @@ A complete survey question is comprised of three basic parts:
 The following example follows these steps to create a survey about user opinions on car brands.  
 
 1. Create a survey group by selecting "Add item/Structure/Survey Group".
+
+<img width="1468" alt="03-08" src="https://github.com/user-attachments/assets/a5838c5b-f4db-47df-a40c-25ed02915a0d" />
+
 2. Inside the survey group, create Survey Items. For this example, the Survey Items are the car brands we will ask opinions on.
+
+<img width="1468" alt="03-09" src="https://github.com/user-attachments/assets/724346bf-bc43-4424-8794-79901793563b" />
+
 3. Create the list to populate the Survey Responses. The list will comprise the range of opinion choices for the user to select.
+
+<img width="1468" alt="03-10" src="https://github.com/user-attachments/assets/e4398d81-a040-46f2-9518-e4d833a5a5c6" />
+
 4. Insert the list into the Survey Group by selecting the hamburger icon at the top-right of the **group**.
+
+<img width="1468" alt="03-11" src="https://github.com/user-attachments/assets/b21f2e44-9c08-40d5-a055-5c8c01224b0e" />
+
 5. Preview the filling side.
-
-
-
-**Create a survey group by selecting "Add item/Structure/Survey Group".**
-
-<img width="1610" alt="survey3" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/9a7b4d5f-84ca-4ec5-a769-9a367ba4a568">
-
-**Inside the survey group, create Survey Items. For this example, the Survey Items are the car brands we will ask opinions on.**
-
-<img width="1593" alt="survey5" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/7d26a0c4-67db-46f7-8ed5-77c6f5d337fa">
-
- **Create the list to populate the Survey Responses. The list will comprise the range of opinion choices for the user to select.**
-
-<img width="1134" alt="survey2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/33a8d358-256f-4cdc-a703-d1f65fd708a1">
-
-**Insert the list into the Survey Group by selecting the hamburger icon at the top-right of the **group**.**
-
-<img width="1601" alt="survey7" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/53145aa7-efec-454e-b762-a337a63d867d">
-
-**Preview the filling side.**
 
 <img width="1115" alt="survey6" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/d72cee8b-41c6-4ead-94a2-91e9fdabb04d">
 
@@ -194,20 +184,22 @@ Branching, on the other hand, produces "lateral" versions based on the same orig
 
 2. To create a new tag, navigate to "Version" / "Create version tag" and enter desired tag name. Enter a tag name and an optional description.
 
-![create-tag](https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/aa0a8b2b-8a4c-4340-bd38-f2f8f367f90a)
-
-![create-tag1](https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/dc3d416d-45e6-4e67-b229-6041be124f41)
+<img width="593" alt="03-12" src="https://github.com/user-attachments/assets/fd6baa5a-bc84-4255-87e4-f680f5e2ec00" />
 
 3. When navigating back to "Version" / "Manage versions", a list of all tags and the dates at which they were created is displayed. Select "Activate" for a previous version.
 
 
 ---
 
-### Downloading tagged versions 
+### Versioning dialog
 
-Previous tags can be downloaded as JSON files via the versioning window.
+The versioning dialog is accessible via the "Version" menu, by clicking on "Manage version".  Here, you can see all the tags you have created, along with the date they were created. Hovering over the date will show the creator of the tag, where applicable. 
 
-![version-json](https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/31c7cd43-071a-479e-aa06-697264a7722c)
+This dialog also allows you to preview the dialog in the state it was in when the tag was created, by clicking on "Activate". You can switch back to the latest version by clicking on "Activate" next to "Latest version".
+
+Tags can be downloaded as JSON files using the download icon, or can be copied as new dialogs by clicking on the copy icon.
+
+<img width="895" alt="03-13" src="https://github.com/user-attachments/assets/2a6d54d2-760c-48fc-a19e-837896494e8e" />
 
 ---
 
@@ -241,9 +233,9 @@ You can also download any list valuesets as a CSV file.
 
 ### What is a valueset?
 
-A valueset is the key-value pair for a list item (unique id + item text/description). See this example from a list entitled "animals":
+A valueset is the key-value pair for a list item (unique id + localized item text/description). See this example from a list entitled "animals":
 
-<img width="809" alt="valueset" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/fe33fb4a-2480-483b-b228-a15b8a8dc325">
+<img width="747" alt="03-14" src="https://github.com/user-attachments/assets/9d6bf730-e0ce-49de-90cc-04d21f15865a" />
 
 ### Localisation and valuesets
 
@@ -321,21 +313,21 @@ Create your CSV file according to the guidelines for required CSV format above, 
 
 Navigate to "Lists" in the top menu, and create a new list. Give the list a name, but do not fill in any list items.
 
-<img width="1131" alt="animals1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/76483c41-e5e4-464a-b106-d072f202903e">
+<img width="890" alt="03-15" src="https://github.com/user-attachments/assets/cdfc152e-75b9-49a3-8a48-b34393c7c191" />
 
 **3. Upload your CSV file via the upload button in the Global Lists modal**
 
 Click the "Upload CSV" icon.
 
-<img width="1136" alt="upload-valueset2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/e2767069-c0a6-4f60-8122-98e55c0df78f">
+<img width="890" alt="03-16" src="https://github.com/user-attachments/assets/c5c91fb7-a030-44c3-8003-7239d2eddf94" />
 
-Then, select your desired CSV file, followed by upload mode. For this example, we are going to select "Replace all" because we are dealing with a completely new list with no pre-existing values to edit or append to.
+Then, select your desired CSV file, followed by upload mode. For this example, we are going to select "Replace" because we are dealing with a completely new list with no pre-existing values to edit or append to.
 
-<img width="755" alt="upload-valueset1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/a176f39b-e655-4903-b3f9-9d0e6bbf1202">
+<img width="892" alt="03-17" src="https://github.com/user-attachments/assets/a69f3c30-fe55-4e97-8019-65bfaafc037c" />
 
 Once you have uploaded your CSV file, you will see that the list will automatically be populated with your valuesets, which appear in English because the form's active language is English and the two-letter language codes used in the second column of the table determined this content to be of language "en".
 
-<img width="1134" alt="upload-valueset3" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/6bab3bf1-ef12-4c26-bef8-555cd067b72e">
+<img width="893" alt="03-18" src="https://github.com/user-attachments/assets/2d939770-60ca-45a4-af9f-a433bf7186cf" />
 
 **4. Test your new list**
 
@@ -370,7 +362,7 @@ Simply click on the download icon in the top right of the Composer window.
 
 ---
 
-<img width="546" alt="download-json" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/3623624c-9c15-4958-8101-0d997aaf8465">
+<img width="614" alt="03-19" src="https://github.com/user-attachments/assets/357ee907-ce64-4ed7-9663-86bd909418c6" />
 
 ---
 
@@ -379,48 +371,47 @@ Simply click on the download icon in the top right of the Composer window.
 ## Quick Summary
 
 * Create multi-language forms with the Translation feature
-* Built-in languages include English, Estonian, Finnish, and Swedish. Additional language support can be added according to your needs.
+* Support for all ISO 639-1 languages
 * If you start a filling session with incomplete translations, the untranslated items will not appear!
-* There are two modes to use when creating/activating a new language: 
+* There are two modes to use when adding a new language: 
   * [Create Empty](#create-empty)
   * [Copy from Active](#copy-from-active)
-* Test your translations on the filling side by changing the active language either via the Translation window OR via the language dropdown in the Composer upper menu
+* Test your translations on the filling side by changing the active language either via the Translations dialog ("Manage languages" tab) OR via the language dropdown in the Composer upper menu
+* Check for missing translations using the "Missing translations" tab in the Translations dialog
 
 ---
 
 ## Overview
 
-Dialob enables you to create multi-language forms via a simple Translation feature.  There are three main items within the Translation window:
+Dialob enables you to create multi-language forms via a simple Translation feature.  There are three main tabs within the Translations dialog:
 
-1. **Languages Tab**: All activated languages, including the currently active language of the filling side. Within this tab, you can also set the active language for your filling session. The active language is indicated with the language name inside of a blue highlighted box.
+1. **Manage translation files**: This allows to donwload all current localized strings in a JSON file. The file can be used to translate the strings and then upload them back to Dialob. This is useful for sharing translations with external translators or for translating the strings in a more convenient way than in the Composer.
 
-2. **Fields Tab**: All form fields, including Page, Group, and Question-level labels
+2. **Manage languages**: This tab shows all current languages and allows you to manage them, as well as add new languages. Adding a new language via the "Add language" dropdown will create an empty language, while using the "Copy as new" button will copy the translations to the new language. This tab also allows switching the currently active language via the switch in each language row.
 
-3. **Lists Tab**: All list items
+3. **Missing translations**: This tab shows all missing translations for each language, grouped by the type of translation (item label, item description, validation message, valueset label). Clicking on a missing translation will take you to the item that needs to be translated.
 
-<img width="1133" alt="translation1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/4b1fbcdf-f931-4354-8503-ec7c9834e60a">
+<img width="893" alt="03-20" src="https://github.com/user-attachments/assets/55fbc327-d70e-4ed1-bc65-f407e12cd764" />
 
 ---
 
 ## Activating a new language 
 
-When you activate a supported new language, any translations you have written for fields and items will appear in that language on the filling side as long as they have been defined.  Filling side buttons will automatically be translated into the active language.
+When you add a supported new language, any translations you have written for fields and items will appear in that language on the filling side as long as they have been defined.  Filling side buttons will automatically be translated into the active language.
 
-From the screenshots above and below, you can see that English is the only supported language on our form. Also, the blue highlighted box indicates that English is the currently active language. 
+From the screenshot below, you can see that English is the only supported language on our form. Also, the blue highlighted switch indicates that English is the currently active language. 
 
-To activate a new language, select it from the "Add new language" dropdown. Currently, English, Swedish, Finnish, and Estonian come built-in. Support for additional languages can be added per client request.
+To add a new language, select it from the "Add  language" dropdown. All ISO 639-1 languages are supported.
 
-<img width="1131" alt="translation2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/e9854fc1-d1f9-45a7-99e4-77d68cc9c7a1">
+<img width="893" alt="03-21" src="https://github.com/user-attachments/assets/94918671-a00d-4495-b967-21e90ae6f5d6" />
 
 Take note of the two creation method options: **Copy from Active** and **Create Empty**.  
+
+<img width="942" alt="03-22" src="https://github.com/user-attachments/assets/3d8a4697-e6e6-4392-ae86-48ea3bd75c05" />
 
 ### Copy from Active 
 
 This feature will create the new language and populate its values with a copy of the values in the currently active language. In practice, this means that if your currently active language is English, and you create a new language with the "Copy from Active" option, you will see your existing values copied to the new language's values, but they will still be in English. The copied values will need to be manually deleted and translated accordingly.
-
-This is the result when selecting "Copy from Active":
-
-<img width="1130" alt="copy-from-active" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/ca891244-744b-47ca-ab3c-f63a5b155654">
 
 NOTE: When creating new translations via "Copy from Active", you can be assured that there will never be any blank fields or items on the filling side. If you forget to translate certain items into the active language of the filling side, they will appear in the language from which they were copied, thus ensuring that every field has at least some text in it.
 
@@ -428,44 +419,39 @@ NOTE: When creating new translations via "Copy from Active", you can be assured 
 
 This feature will activate the new language without copying the values from the currently active language, essentially leaving you with a "blank slate" with which to start writing your translations, no deleting needed.  
 
-This is the result when selecting "Create Empty":
-
-<img width="1130" alt="create-empty" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/5a9f18e1-5bed-4432-a41b-cecabd95aee7">
-
-NOTE: If you forget to translate some fields and then start a filling session with incomplete translations, the untranslated items will not appear, causing empty fields on the flling side.  You can easily see if there are any remaining untranslated items by checking the "problems" box. If the "problems" box indicates a number other than zero, simply click on the box and you will be taken to the untranslated item.
+NOTE: If you forget to translate some fields and then start a filling session with incomplete translations, the untranslated items will not appear, causing empty fields on the flling side.  You can easily see if there are any remaining untranslated items by checking the "Missing translations" tab in the Translations dialog. Clicking on a missing translation will take you to the item that needs to be translated.
 
 ---
 
 ## How to start translating items 
 
-Upon activating a new language, you can begin to translate your items. In this example below, we activated the Estonian language and selected the "Create empty" option. We then navigated to the "Fields" tab.
+Upon activating a new language, you can begin to translate your items. In this example below, we activated the Estonian language and selected the "Create empty" option. We then navigated to the "Manage translation files" tab and downloaded the CSV.
 
-There are two things to be aware of here.
+This is the downloaded file. It shows the item IDs (that are in the form of type:ID:field), page IDs, parent IDs and types, a human readable description of the item, and the current translations. Each language has its own column, and the header is marked by the ISO 639-1 language code.
 
-* **Blue "Problems" message**: This will display how many untranslated items there are. Once all items have been translated, the "problems" will change to zero.
-* **"Show language" dropdown**: Click here to select the language into which you want to translate your items. In our case, we will select Estonian language. Note that you cannot proceed with translations until you have chosen the language to show in the Translation window.
+<img width="1098" alt="03-23" src="https://github.com/user-attachments/assets/d2cad0aa-bbeb-441c-a66a-1effe5d0f265" />
 
-**NOTE**: To make additional languages appear in this dropdown into which you can translate, you need to activate them in the Languages tab first.  
+We can translate the items, save the file, and then upload it back to the Translations dialog. In this case, we will intentionally remove the page translation.
 
-<img width="1130" alt="translation3" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/0a8c02bc-3c9d-4cab-a650-b60123863e6a">
+<img width="906" alt="03-24" src="https://github.com/user-attachments/assets/26ba9845-1b26-48b4-a70b-42255fa0799b" />
 
-Once you have clicked your desired language inthe "Show language" dropdown, the translation text box will appear on the right.
+After uploading the file, a check is perfored to see if there are missing translations and the user is alerted, but can still perform the upload.
 
-To start additing translations, click the row/value you wish to translate, and write your translations in the Translation box.
+<img width="895" alt="03-25" src="https://github.com/user-attachments/assets/70266ced-0d04-4c76-aee9-9f90a5b63aae" />
 
-<img width="1130" alt="translation4" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/86588f18-c000-4479-8a8a-5f1e6ab2cb35">
+After confirming the upload, the translations are updated and the missing translations tab can be checked to see if there are any remaining untranslated items. As expected, the page translation is missing, and clicking on it will take us to edit the page label.
 
-Now, we have written all the translations. Note that the "problems" message is now zero.
-
-<img width="1130" alt="translation6" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/135de4c3-c9b9-4f89-bc33-3fff058f6c26">
+<img width="895" alt="03-26" src="https://github.com/user-attachments/assets/9a2e1a13-5e1a-46dc-afe6-4b820d80e7c3" />
 
 ---
 
 ## Testing 
 
-You can test that your translations appear correctly on the filling side first by changing the active language either via the Translation window OR via the language dropdown in the Composer upper menu.
+You can test that your translations appear correctly on the filling side first by changing the active language either via the Translation dialog "Manage languages" tab OR via the language dropdown in the Composer upper menu.
 
-<img width="556" alt="activate-language" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/973e9247-3676-40e0-845c-ab8864f99422">
+<img width="897" alt="03-27" src="https://github.com/user-attachments/assets/d5d6fd5b-4e6d-4010-bd19-f2d6d8767f7b" />
+
+<img width="582" alt="03-28" src="https://github.com/user-attachments/assets/6b2d29b6-cab5-4977-ac95-b9fe6c91b5b8" />
 
 In this example, we select "Estonian" from the dropdown and then select "Preview", and on the filling side, everything is correct:
 
@@ -496,10 +482,7 @@ All Dialob elements have globally unique identifiers:
 
 The Dialog ID can be found in the Dialog Options/Information window, accessible from the upper menu.
 
-The IDs for all other items can be seen in the top left corner of the items themselves. See example:
-
-<img width="502" alt="id1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/eae7987e-22d1-480d-b34f-f078ad115fdd">
-
+The IDs for all other items can be seen in the top left corner of the items themselves.
 ---
 
 ## What is a Request? 
@@ -510,13 +493,7 @@ A Request consists of two parts:
 
 * **Request type**: Defines how user input is gathered. For example, a Text type will gather responses by the user in the form of text and return a String, whereas Integer type will gather numbers and return an Integer.  In other words, the request type is the type of data that a question will return; for example, a number, a paragraph, or an address.
 
-* **Request meta data**: Contains a hint/rubric/question describing what it wants the form user to do. Examples of a request include prompts such as "What is your name?" Take a picture” or “Select from the list”.  This can be thought of as the question prompt for the user to answer. 
-
-See example below of a request type, request meta data, and a validation rule:
-
-<img width="1583" alt="request-id-example" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/ccf42be4-df8b-4bef-ad5f-94700d836120">
-
-DEL also allows the defining of variables without binding to a Request, for example, [context variables](#custom-variables-and-expressions), and it also permits the creation of new types of variables.
+* **Request meta data**: Contains a hint/rubric/question describing what it wants the form user to do. Examples of a request include prompts such as "What is your name?" Take a picture” or “Select from the list”.  This can be thought of as the question prompt for the user to answer, also referred to as the item label. 
 
 ---
 
@@ -579,7 +556,7 @@ Context variables and expression variables can be a combination of existing vari
 
 **In terms of a dialog session, a context variable is a static variable: it is immutable in the dialog session and is available across the entire session.**  
 
-* A context variable has an ID, a type, and a default value.  
+* A context variable has an ID, a type, description and a default value.  
 * A context variable can be called by using its ID.
   * Using a variable within a note: ID must be surrounded by curly braces. For example: ` {contextId}`.
   * Using a variable within a response field: ID must be surrounded by curly braces. For example: ` {contextId}`.
@@ -589,14 +566,14 @@ Context variables and expression variables can be a combination of existing vari
 
 Below are some examples to demonstrate what context variables can look like.
 
-<img width="1136" alt="context-variable-examples" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/8f3f383d-b1db-46e9-a434-3e0ce0f3b44e">
+<img width="895" alt="03-29" src="https://github.com/user-attachments/assets/fd85684e-aaf8-4653-8277-f24213940c67" />
 
 ---
 
 ## Expression variables 
 **An expression variable is a user-defined function which is not coupled to any specific request ID. It can be used, for example, to find the sum of two request IDs of type `Number` or to validate a text input in multiple different responses.** 
 
-* An expression variable has an ID and an expression (function).
+* An expression variable has an ID, description and an expression (function).
 * An expression variable can be called with its ID surrounded by curley braces. For example: `{expressionId}`.
 * An expression variable can be any of the response IDs in the current Dialob session, a logical expression, or a mathematical operation.
   * **Response ID in the current session**: Examples include default IDs such as `text1`, `date3`, `boolean2` or user-created IDs such as `isNewCustomer`, `postalCode2`, etc..
@@ -605,11 +582,11 @@ Below are some examples to demonstrate what context variables can look like.
 
 Below are some examples to demonstrate what expression variables can look like.
 
-<img width="1134" alt="expression-variable-examples" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/b239d91c-1f29-471f-ab21-2c828573f3a9">
+<img width="892" alt="03-30" src="https://github.com/user-attachments/assets/cd91ac9e-04b5-4d35-b879-8e0ee1841e83" />
 
 **NOTE**: **Requests, expression variables or context variables** are *ONLY* available when their values are set. This means that if the value is not set, then they will not be not present in the given dialog context.  In other words, in **DEL**, there is no such thing in as a NULL as value for a variable.
 
-The next page outline the use of context and expression variables.
+The next part outlines the use of context and expression variables.
 
 ---
 
@@ -631,19 +608,13 @@ The next page outline the use of context and expression variables.
 ## Overview: Creating custom variables and expressions
 
 
-Context variables and expression variables can be created in the "Variables" menu at the top of the Composer window.  
+Context variables and expression variables can be created in the "Variables" menu at the top of the Composer window. Selecting the "Variables" menu option will present you with the variables window. From here, you can choose to create context or expression variables via the tabs.
 
-<img width="1919" alt="variables-menu" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/cefa3b6d-4d37-488b-9016-39dbf977c4f6">
-
-Selecting the "Variables" menu option will present you with the variables window. From here, you can choose to create context or expression variables via the tabs.
-
-<img width="1129" alt="variables-menu2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/5c3bea13-7e3e-4b35-982a-3a25693627b8">
+<img width="1468" alt="03-31" src="https://github.com/user-attachments/assets/8dbaf25a-89f3-4fcd-9a63-2d4a80ea593d" />
 
 ---
 
 **NOTE**: When you create a variable, it is important to take note of the "Published" feature.
-
-<img width="1138" alt="variables-published" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/66b5cd35-b167-49f2-98a3-62de851818be">
 
 **Context and expression variables both have the "Published" option.  Publishing a variable will make its value available on the filling side UI.**
 
@@ -662,7 +633,7 @@ For this example, we create a custom variable called `{age}` which will be of ty
 
 We begin by creating our context variable.
 
-<img width="1138" alt="age3" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/31d5d0f0-95db-4dd5-a181-aadfa22ae5d8">
+<img width="889" alt="03-32" src="https://github.com/user-attachments/assets/ca04ab06-653c-47ef-a979-48ec88e5cb29" />
 
 Now that we have a variable created, we want to put it to use by inserting it into a response field. To do this, the we take the variable ID, surround it with curly braces`{ }`, and insert it in the field where we want to use it. In this case, it is in the "Label" field of ageQuestion1. 
 
@@ -670,13 +641,13 @@ So, the variable's ID is `age`, but when used in a response field, we must refer
 
 In this next step, we create a boolean response field and place our context variable inside, remembering to surround it with curly braces: `{age}`. This boolean response field will ask the user if his/her age is equivalent to the default value set by the context variable, which we set to 15.  We then preview the variable on the filling side:
 
-<img width="1920" alt="age-context-variable-preview1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/e32f0d1b-9ccf-4249-bb96-6ce5598fb008">
+<img width="1467" alt="03-33" src="https://github.com/user-attachments/assets/feeab245-5ba0-4661-a9cc-c1ebac2ad4f0" />
 
 Before you can actually preview the form, it is important to remember that, whenever context variables are exist in a dialog, whether or not they are being used at the time, you will need to declare or check their default values before the filling side preview mode can be shown. This means that, after you click Preview but before you see your form, you will be presented with the Context Variable Preview window as seen below. This window will show you your context variables and any default values you have given them.
 
 In the example below, you can see here that a value of 15, which we set for our `{age}` context variable, shows up as the default value. This value will appear on the filling side unless we type in a different value.
 
-<img width="945" alt="is-your-age2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/c10e29d1-e1c5-40b9-82b1-4c3db99ba204">
+<img width="892" alt="03-34" src="https://github.com/user-attachments/assets/5d03ba12-a47a-44bd-85a0-222112779f79" />
 
 Finally, on the filling side, this is the output:
 
@@ -692,68 +663,6 @@ Finally, on the filling side, this is the output:
 
 ---
 
-### Using context variables to pre-fill data in a question 
-
-In this use case, a context variable is used to pre-fill a dialog response field with a default value for a customer's age.
-
-#### Step 1: Create context variable, specify its ID, type, and default value. Leave "Published" unchecked.
-
-<img width="1137" alt="age-context1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/c0560a32-6c19-47cc-a978-a4d214e3daa1">
-
-#### Step 2: Insert context variable into response field in Composer
-
-Create your response field and enter the context variable, surrounded by curly braces, right into your response field.
-
-<img width="1602" alt="age-context2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/deced35e-58c9-40ae-b4f4-111227182186">
-
-#### Step 3: Hit the Preview button to bring up the Context Variable preview before viewing the filling side
-
-<img width="939" alt="age-context3" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/9d7ac4a2-a6ec-49f6-98f4-c44389ea3b89">
-
-#### Step 4: Preview the filling side with the custom default value
-
-<img width="1119" alt="age-context4" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/f9f6ed59-fd3b-4001-a033-6f56c482e70e">
-
----
-
-### Using context variables to initialise the filling session with pre-filled data 
-
-Similarly to setting default values with context variables, DEL also supports a way to initialize the filling session with predefined data already prepared. This is done by declaring a set of attributes via context variables that are passed to the dialog as the filling session is started.
-
-In the same way as the previous example, you need to declare or confirm the values of the context variables on the Composer side before you can preview the form on the filling side. 
-
-In this next use case, we are going to create a filling session that outputs predefined data and does not require any user inputs to produce that data.  We will display three predefined values: `firstName`, `surname`, `age`.
-
-#### Step 1: Create context variables, specify their IDs, types, and default values. Leave "Published" unchecked.
-
-<img width="1135" alt="pre-fill1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/65e7e128-ba5e-4160-a5de-16c1f8c44ea4">
-
- **Note**: Variable names must be the same, one-to-one, on both sides (variable and Composer side) in order for mapping to work.
-
-#### Step 2: Enter context variables in a `Note` Output type (for the sake of this exercise)
-
-Ensure that variable names are the same both in the Variable editor as well as on the Composer side.
-
-<img width="1608" alt="pre-fill2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/09e9d627-7c68-4482-b15f-b2894db321b6">
-
-#### Step 3: Before previewing filling side, set default values for context variables  
-
-Before context variables can work, their default values must be set. If you create context variables without also assigning their default values, Composer will prompt you to assign their default values before dialog Preview mode for the filling side can be activated.
-
-The window below will appear when you hit the "Preview" button. You'll be prompted to input the context variable default values.
-
-<img width="946" alt="pre-fill3" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/4ab70c91-ccdc-47da-8ee1-f72698dee773">
-
-#### Step 4: Replace the variables' default values with the data you want pre-filled on the filling side
-
-<img width="946" alt="pre-fill4" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/2de801be-e32a-4c25-9994-2a1699c13bd9">
-
-#### Step 5: View output on filling side
-
-<img width="1123" alt="pre-fill5" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/570311a3-3d16-4bae-9344-b5187ec58335">
-
----
-
 ### Using expression variables to create and execute mathematical functions 
 
 In this example, we create several expression variables which will perform mathematical and logical operations on data that the user inputs on the filling side. 
@@ -762,7 +671,7 @@ In this example, we create several expression variables which will perform mathe
 
 Before we create our expression variables, let's first create the inputs that the expression variables will perform operations on. We will create two inputs of type Integer: `number1` and `number2`.
 
-<img width="1607" alt="fun-with-numbers1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/5b4c041f-dfe3-4d50-a06d-1346a482958b">
+<img width="1186" alt="03-35" src="https://github.com/user-attachments/assets/451ecd9a-70e7-41c9-a023-f218998b19c1" />
 
 Previewing the filling side gives us this:
 
@@ -773,9 +682,9 @@ Previewing the filling side gives us this:
 Next, we will create several expressions to perform operations on whatever integer input we get from the filling side.  Keep in mind that **creating an expression variable is almost the same as creating a context variable**:  
 
 * In the ID field, write the desired name of the custom function. This is how you will call this function later.
-* In the Expression field, write the ID(s) of the responses to process with the function as well as the mathematical / logical operators that will be used.
+* To edit the Expression field, clicking the Edit icon button, which will expand the code editing field below.
+* In code editor, write the ID(s) of the responses to process with the function as well as the mathematical / logical operators that will be used. 
 * Remember to leave "Published" unchecked unless your specific implementation requires it be checked.
-* Expressions can be broken into multiple lines. The reason for this is to increase readability if the expressions grow long.
 
 The expressions we will create are as follows:  
 
@@ -790,7 +699,7 @@ The expressions we will create are as follows:
 
 And in Composer, they look like this:
 
-<img width="1137" alt="fun-with-numbers4" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/3a2300d9-c337-42db-aa2c-386810d4ca36">
+![03-36](https://github.com/user-attachments/assets/3f9f510a-5eda-46dd-af16-d666d99f8634)
 
 **Calling an expression variable** works in the same way as calling a context variable. For this example, we are going to call the expression variables in a note output, where we will be able to view the outcome of their mathematical operations after the user has input integers into the filling side.  
 
@@ -816,7 +725,8 @@ Is number1 a different number than number2?  {isDifferentNumber}.
 
 Depending on how you laid out your group/input structure, on the Composer side, you should see something like this:
 
-<img width="1622" alt="fun-with-numbers5" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/241f98ca-b873-48b1-9892-b86b8c00fc60">
+<img width="1467" alt="03-37" src="https://github.com/user-attachments/assets/7ed20973-2986-40df-a1a7-6e51699189ab" />
+
 
 #### Step 4: Preview and test
 
