@@ -299,7 +299,7 @@ The following examples feature various logic-building keywords across common use
 
 `answer`: Refers to the answer of the current question. `answer` can not be used to reference the answer from a different question. 
 
-<img width="1592" alt="answer" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/abfa7e55-aebd-4e92-8440-1945045f0e99">
+<img width="894" alt="05-01" src="https://github.com/user-attachments/assets/3823b629-36f9-4500-a952-d61e8cdfd6a6" />
 
 In this case, `answer` is referring to the specific answer to `number1`. 
 
@@ -311,11 +311,7 @@ In this case, `answer` is referring to the specific answer to `number1`.
 
 `is`: Used in boolean logic calculations involving `answered` and `valid`
 
-<img width="1580" alt="is-answered2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/16a0d19f-e350-446c-b24f-d3698f35128f">
-
-Another example:
-
-<img width="1599" alt="is-answered1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/1a47c264-7b64-4015-aade-8d11f059c1a4">
+<img width="1186" alt="05-02" src="https://github.com/user-attachments/assets/41c66712-a609-4d0c-bd42-45727375b09c" />
 
 ---
 
@@ -323,11 +319,11 @@ Another example:
 
 `not`: Used to negate an expression / part of an expression
 
-<img width="1582" alt="is-valid" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/8f23fd03-5fd5-4956-8381-dc1302750242">
+<img width="1174" alt="05-03" src="https://github.com/user-attachments/assets/ff750020-ce2d-4528-926a-7cd70ddd8d56" />
 
 `or`: Used when specifying one given statement in an expression and excluding the other(s). One of the statements must evaluate differently than the others. 
 
-**Mini-example A: Visibility using OR**
+**Mini-example: Visibility using OR**
 
 This rule below specifies `text1` to be visible only if the left or the right side of the visibility rule statement, separated by `or`, returns `true`.
 
@@ -335,14 +331,10 @@ text1: `Who is your current car insurance provider?`
 
 Visibility rule: `age > 18 or age is not answered`
 
-**Mini-example B: Visibility using OR**
-
-<img width="1581" alt="or" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/a40b1848-6dc8-4030-b1f6-41a9d202e763">
-
 ---
 `in`: Used in combination with `Choice` or `Multi-Choice` type questions.  Evaluates to `true` if the answer(s) it refers to is/are selected from a list.
 
-<img width="1576" alt="in" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/7e363aaf-5af9-403a-9126-f80a6de87fd0">
+<img width="1157" alt="05-04" src="https://github.com/user-attachments/assets/674e9221-7765-4ece-9af0-e3bc7dae7a20" />
 
 ---
 
@@ -375,9 +367,9 @@ _Question 2_: `How did you hear about this competition?`
 
 `matches`: Used when matching an input against a formula to see whether they are the same. Used in Regular Expression validations/visibility rules.
 
-The following example shows a Java regex which validates that an input matches a date format (YYYY-MM-DD) and that if the month is April, June, September, or November, the input should match for between 1 and 30 days:
+The following example shows a Java regex which validates that an input matches the Estonian VAT number, which starts with "EE" and is followed by 9 digits.
 
-<img width="1566" alt="matches" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/b4ed4844-75b6-4c73-9b56-3cce4780a92d">
+<img width="893" alt="05-05" src="https://github.com/user-attachments/assets/dfb5bfa2-c8e7-4f6c-9d7c-d788a5bd59c2" />
 
 **NOTE**: Why is the validation written as `answer not matches` if we are trying to use a regex to match a pattern?  
 
@@ -418,29 +410,19 @@ The current state of Required and Validations is also "monitored" across all vis
 
 * When logic rules perform their evaluations, the only outcome that counts is `true`. This means that if expressions do not validate to `true`, then the Visibility, Required, and Validation form control elements will not do anything, as they only operate based on evaluations of `true`. These rule elements will not exist in the context of the form.
 
-* Rules for visibility and requirement are read-only within the question itself. They can be edited by clicking inside a question to make it active and then editing them in the field editor window located at the bottom of the screen. 
-
 ---
 
 ### Where to write rules
 
-The type of rule will determine where in Composer you need to write it.
+Rules can be edited when opening the item edit dialog, by clicking on the hamburger icon in the corner of the item, and selecting "Options". Different tabs are used for different rules.
 
-* **Visibility Rule**: 
-  * For individual responses, the visibility rule is written directly into the response itself
-  * For list items, the visibility rule is written at the bottom of the Lists window
+* **Visibility and Requirement Rules**: In the "Rules" tab.
 
-* **Requirement Rule**: This is written in the rule editor window at the bottom of the Composer screen.
+* **Validation Rule**: In the "Validations" tab. 
 
-* **Validation Rule**: This is written in the rule editor window at the bottom of the Composer screen. 
+These specific tabs can also be reaching by clicking the indicator icons for corresponding rules.
 
-To write Requirement and Validation rules in the editor window, click on the response that you wish to edit. This will make the response the currently active item.  The rule editor at the bottom of the screen will then be populated with the Requirement and Validation rule editing fields. 
-
-On the actual response level, Requirement and Validation rules are read-only.
-
-See example:
-
-<img width="1886" alt="rule-editor" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/d94d0083-0e95-4e31-a218-58feb7b52f36">
+<img width="895" alt="05-06" src="https://github.com/user-attachments/assets/c48329b7-9254-4100-a440-cefb292f9f76" />
 
 ---
 
@@ -473,16 +455,6 @@ Language specification is written into the visibility or required fields as an e
 
 `language = 'fi'` (Language is Finnish)  
 `language != 'en'` (Language is not English)
-
-**Example**
-
-A form has two languages for the filling side: Finnish and English, depending on the client/user needs. Depending on the currently-displayed language of the form, note outputs will appear in Finnish or English.
-
-<img width="1912" alt="language-fi" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/2e2d576a-aa95-4543-971e-e2bf5f0ba828">
-
-On the filling side, the note specified to appear if the form language is set to Finnish is displayed.
-
-<img width="1907" alt="languages-visibility" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/8e311c75-e25e-4b7e-816c-037b8b5a31c9">
 
 ---
 
@@ -651,9 +623,10 @@ Possibility to sell product to this customer is {isOver18}.
 
 4. Preview behaviour on filling side
 
-<img width="1131" alt="date-expression-variable2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/e04f5c6f-d598-41c7-ab82-e6d97fcf8ddd">
+<img width="1172" alt="05-07" src="https://github.com/user-attachments/assets/ef8f04c7-949d-4db6-b109-a175ec9df240" />
+<img width="893" alt="05-08" src="https://github.com/user-attachments/assets/c3a59bcb-144e-4216-87b6-d0b907c62913" />
+<img width="893" alt="05-09" src="https://github.com/user-attachments/assets/3225b6c5-b406-4fe6-a227-a1139c893dd2" />
 
-<img width="1582" alt="date-expression-variable1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/fa8f07de-59b4-4bdf-bac9-8fd76d12a5f8">
 
 **Example 2**: Validating that an entered date is both in the past and one day ago (checking for yesterday's date)
 
@@ -667,7 +640,8 @@ Possibility to sell product to this customer is {isOver18}.
 
 Composer side
 
-<img width="1593" alt="date-validation" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/3fb0421c-06ea-466e-8392-8f7590c2426b">
+<img width="1181" alt="05-10" src="https://github.com/user-attachments/assets/a96d5e54-87c7-493c-a282-f3a6b1e3445a" />
+<img width="893" alt="05-11" src="https://github.com/user-attachments/assets/4f0b6d7e-faa2-4caf-845b-0db7eefc6137" />
 
 Filling side preview
 
@@ -694,14 +668,12 @@ Validation Messages are short texts providing additional information to users on
 
 Validation messages appear on the filling side when they are triggered by a validation rule's evaluation: That is, when a validation rule evaluates to TRUE, the message will appear. 
 
-Validation rules are edited directly within the active question. They are not editable within the editor window at the bottom of the screen.
-
 
 See examples:
 
 **Validation rule and message on the Composer side:**
 
-<img width="1576" alt="validation-composer-side" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/490af6a5-9335-45d6-a767-96584aa32b35">
+<img width="895" alt="05-12" src="https://github.com/user-attachments/assets/b6f68eee-c3d3-422c-a6e3-53d18c725776" />
 
 **Validation rule and message on the filling side with message:**
 
@@ -719,12 +691,6 @@ To make a validation message appear to the user on the filling side, the DEL rul
 
 **In other words, an evaluation of `TRUE` triggers the validation message and prevents the user from continuing to the next page of the form, whereas `FALSE` will not trigger the message and will allow the user to continue filling the form.**
 
-See these examples below:  
-
-<img width="1599" alt="personal-code-validation" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/397ff612-da1f-4a7c-aa0b-5e687fb10c12">
-
-<img width="1112" alt="personal-code-validation2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/7fa5c40b-9a4d-487f-9a47-0957471cf543">
-
 ---
 
 # Visibility and Requirement Rules
@@ -733,9 +699,10 @@ See these examples below:
 
 * Visibility rules determine when and if a particular question is shown on the filling side.
 * Requirement rules determine whether a question must be answered before proceeding to the next page or completing the form.
-* Each page, group, list item, and question can have maximum of **one** visibility rule.
-* Each page, group, list item, and question can have **multiple** requirement rules.
-* For further examples of visibility rules in a list, see [Setting visibility rules for list items](https://github.com/digiexpress-io/digiexpress-parent/wiki/Dialob-composer:-03%E2%80%90Advanced-operations#setting-visibility-rules-for-list-items)
+* Visibility and Requirement rules should be written in the "Rules" tab of the item edit dialog.
+* Visibility rules can be written for local list items using when expanding the list item and typing the rule in the "Visibility" field. The highlighted eye icon indicates that a visibility rule is present.
+
+<img width="890" alt="05-13" src="https://github.com/user-attachments/assets/5b59ec38-89c6-4d2b-8a15-d32a52eb3091" />
 
 ---
 
@@ -743,15 +710,7 @@ See these examples below:
 
 **Visibility rules** determine when and if a particular question is shown on the filling side. What determines this is usually based on the answer to a previous question.  For example, if a user selects "other" from a drop-down list, a subsequent text field can be made to appear for collecting additional information.
 
-**Each page, group, list item, and question can have up to one visibility rule each.**
-
 **Requirement rules** determine whether a question must be answered before proceeding to the next page or completing the form.  Requirement rules have a default value of `false`, which means that the question is not required to be answered.  Simply writing `true` in the Requirement field is enough to make it universally required without dependency on any other question.
-
-**Each page, group, and question can have multiple requirement rules.**
-
-Visibility and Requirement rules are written into the rule editor at the bottom of the screen or window.
-
-Visibility and Requirement rules cannot be edited within the question itself as these fields are "read-only" within the question: The editor window at the bottom of the Composer screen must be used.  The rule editor will display the fields of the currently active question.
 
 ---
 
@@ -761,27 +720,13 @@ When considering how to write visibility and requirement rules to be triggered a
 
 1. To trigger `text2` visibility, the answer to `boolean1` MUST BE true.
 
-<img width="1399" alt="visibility-rule1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/c298a2e4-6663-48af-8774-e40d8427be15">
+<img width="1174" alt="05-14" src="https://github.com/user-attachments/assets/6f7d289d-c378-42ac-8675-ceb4a7a82cb5" />
 
 2. To make `text2` visible AND required, the answer to `boolean1` MUST BE true.
 
-<img width="1399" alt="visibility-rule2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/d4678ea7-8b69-4226-a408-fbc24b7ce88a">
-
-**To write a visibility or requirement rule for an active question, use the rule editor window at the bottom of the screen.**
-
-<img width="1907" alt="writing-logic1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/77a69086-eba4-4fdb-8524-f04e00969b57">
-
-**To write a visibility rule for a list item, use the "eye" icon next to the list item ID in the Global List modal.**
-
-<img width="1125" alt="list-visibility1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/090b0fd9-780c-49e7-aaac-b98102e73ebc">
-
-**To write a requirement rule for an active question, use the editor window at the bottom of the screen.**
-
-<img width="1715" alt="required-rule1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/d346d535-a5f8-471e-9567-c0d40fc2f4c0">
+<img width="894" alt="05-15" src="https://github.com/user-attachments/assets/2140199a-f223-4a28-af5a-c256205ed560" />
 
 In this case, text2 will only be a required field if the response to boolean1 in the previous field is `true`. 
-
-See more about visibility rules in a list: [Setting visibility rules for list items](https://github.com/digiexpress-io/digiexpress-parent/wiki/Dialob-composer:-03%E2%80%90Advanced-operations#setting-visibility-rules-for-list-items)
 
 ---
 
@@ -875,7 +820,7 @@ The following regex will check that
 
 #### Composer side
 
-<img width="1592" alt="estonia-vat-validation" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/9204e6f7-8b25-49dd-a42e-c86d5a3ccd62">
+<img width="893" alt="05-05" src="https://github.com/user-attachments/assets/f682c390-50ca-4a3c-9178-56af4e5262a2" />
 
 #### Filling side
 
@@ -899,7 +844,7 @@ Next, Composer will validate that the user-entered social security number is of 
 
 #### Composer side  
 
-<img width="1572" alt="national-id" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/8fe6a3df-1713-4174-96d3-801d8ce22461">
+<img width="895" alt="05-16" src="https://github.com/user-attachments/assets/9ab6f1ad-b56a-4edb-9269-b9b802b55629" />
 
 #### Filling side
 
@@ -942,7 +887,9 @@ Next, Composer will check that the country code provided matches the country of 
 
 #### Composer side 
 
-<img width="1571" alt="country-code-validation" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/34e60470-834f-4a30-bdfd-d49c90188104">
+<img width="1177" alt="05-17" src="https://github.com/user-attachments/assets/01cf064f-0979-4036-873a-36619db09f8a" />
+<img width="894" alt="05-18" src="https://github.com/user-attachments/assets/c71ebf95-daf7-4791-94dc-7c061d0be1d9" />
+<img width="892" alt="05-19" src="https://github.com/user-attachments/assets/4a3ef8fc-e7f8-4ef6-bca1-b896c0616410" />
 
 #### Filling side  
 
@@ -966,22 +913,8 @@ The following regex will check that
 
 **Composer side**
 
-<img width="1573" alt="email-validation" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/28878d73-6a22-406d-b77d-45e24228cf2a">
+<img width="893" alt="05-20" src="https://github.com/user-attachments/assets/44c7644b-7e19-4b04-96ac-552dc8d88b00" />
 
 **Filling side**
 
 <img width="1057" alt="email-validation-filling-side" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/35560500-6e64-44ed-8e92-80ccef0b17ec">
-
----
-
-### Validating regex against out-of-scope answers 
-
-It is easy to validate regex against previous inputs. Simply replace `answer` with the ID of the question you wish to validate against, then adjust your logic accordingly.  
-
-In this example, we are validating that two user-input emails match.
-
-<img width="1580" alt="email-match1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/33f36149-f043-46db-a2a6-3946ed08e6b5">
-<img width="1575" alt="email-match2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/68480ce8-c2b9-4dbc-87bd-38fe1dfef863">
-<img width="1095" alt="email-match3" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/f9c6c614-3da8-4aae-aa88-29fe45607ca1">
-
-
