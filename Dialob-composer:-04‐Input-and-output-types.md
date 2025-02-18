@@ -20,7 +20,7 @@ The only difference between them is how they appear on the filling side.
 
 On the Composer side, they both look the same:
 
-<img width="1586" alt="text-textbox1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/91377a97-ae5f-4903-a314-74621d33af73">
+<img width="1172" alt="04-01" src="https://github.com/user-attachments/assets/7089c78b-317e-46df-8d8a-a21fd725c7d3" />
 
 
 But on the filling side, the rendering difference is visible:
@@ -75,8 +75,7 @@ In this example, we create a response where the user is required to enter a numb
 
 On the Composer side
 
-<img width="1571" alt="number-validation1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/591cc10f-4ad1-4428-97a1-43973b3ca2e4">
-
+<img width="894" alt="04-02" src="https://github.com/user-attachments/assets/435e421e-f8af-4bc0-a956-f7c603213af4" />
 
 On the filling side
 
@@ -127,8 +126,7 @@ Another version of a valid expression: `decimal1 <= 0`
 
 On the Composer side
 
-<img width="1572" alt="decimal-validation1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/2e4646d7-d865-4fa7-a1f8-2cda3f899795">
-
+<img width="893" alt="04-03" src="https://github.com/user-attachments/assets/6e2e71be-8a26-47a4-976f-53bff04f8462" />
 
 On the filling side
 
@@ -180,7 +178,11 @@ For this example, we will create the following:
 
 On the Composer side: 
 
-![boolean](https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/708fb484-900f-4a4d-b5b8-067dd7562967)
+<img width="902" alt="04-04" src="https://github.com/user-attachments/assets/b8dd7d05-55c4-4719-861f-0a1ab625d818" />
+<img width="894" alt="04-05" src="https://github.com/user-attachments/assets/9af1e312-2e97-480d-bc3f-f234c1b8c46e" />
+
+
+***Note:** When rules are added to an item, there is an indicator present. In this example, a gavel icon is used to indicate that a requirement rule has been set. Clicking on the icon will show the rule that has been set.*
 
 On the filling side:
 
@@ -227,7 +229,9 @@ In the following case, our response id is `date1`, and the expression is validat
 
 `date1 < today()`
 
-<img width="1607" alt="date-in-past1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/f658f5b8-612e-42d8-9e55-d4055fd0fe91">
+<img width="904" alt="04-06" src="https://github.com/user-attachments/assets/bbba941c-c13d-463d-a9ae-4fc033d56734" />
+<img width="894" alt="04-07" src="https://github.com/user-attachments/assets/fd3d6a1c-c42b-4095-ae8d-5cbeb7347999" />
+
 
 This validation expression will trigger our validation message when a user selects a date in 1995:
 
@@ -254,8 +258,8 @@ _"incidentDate cannot be later than today, and incidentDate cannot be earlier th
 
 On the Composer side:
 
-<img width="1589" alt="date-validation1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/db88a3e6-2600-4cd1-929b-869a02749763">
-
+<img width="904" alt="04-08" src="https://github.com/user-attachments/assets/8459b398-5037-4eb0-8e53-dabed7d22526" />
+<img width="892" alt="04-09" src="https://github.com/user-attachments/assets/b02c62f9-133b-4198-a3d1-e45b6658015e" />
 
 On the filling side: 
 
@@ -322,7 +326,8 @@ To do this, we create a group with a Choice type. The Choice type has a local li
 
 On the Composer side:
 
-<img width="1581" alt="choice-example1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/3e325c71-5ce2-4a40-a5a8-6ea6c8b3b155">
+<img width="905" alt="04-10" src="https://github.com/user-attachments/assets/aac44ceb-f8d6-4e7f-9c76-23e795ffb7dc" />
+<img width="891" alt="04-11" src="https://github.com/user-attachments/assets/cabc8ada-f1c1-4f53-8dd7-4e825da2dec2" />
 
 On the filling side:
 
@@ -358,25 +363,27 @@ Below is an example of a multi-choice type on the filling side:
 
 1. Create a group to contain your multi-choice response: Select "Add item" --> "Structure" --> "Group"
 2. Create the multi-choice input item: Select "Add item" --> "Inputs" --> "Multi-choice"
-3. Create or apply global or local list which will form the individual multi-choice items: Select the hamburger icon in the top right corner of the question window and select "Options". You will then be given the option to apply a global list or create a local list.
+3. Create or apply global or local list which will form the individual multi-choice items: Select the hamburger icon in the top right corner of the question window and select "Options" and navigate to "Choices" tab. You will then be given the option to apply a global list or create a local list.
 
 ---
 
 ## Visual guide to creating a multi-choice type
 
-* **Create a group to hold your response.**
-* **Create a multi-choice input.**
+* **Create a group to hold your response and add a multi-choice input.**
+
+<img width="904" alt="04-12" src="https://github.com/user-attachments/assets/5ea231d5-00c8-43d9-863a-a8eaa0dfbb7b" />
+
 * **Write your group label and multi-choice label.**
 
-<img width="1617" alt="multi-choice1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/583a0f8a-cc96-42a6-bbb7-e7eb7e85aa9d">
+<img width="903" alt="04-13" src="https://github.com/user-attachments/assets/c7c4d320-1884-4bff-9a65-66f78ba535ff" />
 
-**After creating a group and a multi-choice input, click the hamburger icon in the top right corner of the question window and select `Options`. You will then be given the option to apply a global list or create a local list.**
+**Create a global list of input items.**
 
-<img width="940" alt="multi-choice2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/eb897eef-744a-4ae0-9e4d-8cd8e5379e37">
+<img width="891" alt="04-14" src="https://github.com/user-attachments/assets/e5c6fb0c-5a1e-4183-ae94-d9c96d784e90" />
 
-**Create a list of input items. Add visibility rules if desired.**
+**Click the hamburger icon in the top right corner of the multichoice and select `Options` and navigate to "Choices" tab. Apply the created global list.**
 
-<img width="842" alt="multi-choice3" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/cf0eb6b5-fd14-4291-949c-118d20653a61">
+<img width="893" alt="04-15" src="https://github.com/user-attachments/assets/1d41d13d-6359-4e75-85f9-99d7dec47e2b" />
 
 **The filling side preview**
 
@@ -413,7 +420,7 @@ The example below shows a situation where the user is not permitted to choose no
 
 On the Composer side:
 
-<img width="1572" alt="multi-choice-validation" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/32f7a400-c651-4283-a31f-603c6f9cba7b">
+<img width="892" alt="04-16" src="https://github.com/user-attachments/assets/5f4ba02f-60ff-4c45-bb51-0e681b73d3cf" />
 
 On the filling side, **before** a choice is made:
 
@@ -446,7 +453,7 @@ Below is an example of a multi-row input with three input fields.
 
 **Composer side**
 
-<img width="1592" alt="multi-row-composer-example" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/8fdcc638-2aac-4ec6-9647-e62da1cf85ea">
+<img width="917" alt="04-18" src="https://github.com/user-attachments/assets/66e16331-bc41-4845-810f-dfd4078dd069" />
 
 **Filling side**
 
@@ -469,11 +476,11 @@ Note the "Add new" button. This will add as many identical rows as needed.
 2. Create the label(name) for the multi-row group, which will serve as the prompt for the user on the filling side.
 3. Create the input fields: The input fields created here will be the visible fields on the filling side.
 
-<img width="1536" alt="multirow1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/2298d0ed-772a-47a0-aa93-ac39a44b389a">
+<img width="923" alt="04-17" src="https://github.com/user-attachments/assets/570771f7-fdb8-4cea-875d-3b7558f34edf" />
 
 ---
 
-<img width="1579" alt="multirow2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/7726ab98-990e-48ec-b627-81100ca0c5b3">
+<img width="917" alt="04-18" src="https://github.com/user-attachments/assets/0616615d-5499-40e9-913c-f88ad56ba63e" />
 
 ---
 
@@ -515,15 +522,14 @@ This example demonstrates `any of` and `all of` in action.  To create this examp
 * id: `boolean1` field label text: Boolean1: I return true if any of my rows are true  
 * id: `boolean2` field label text: Boolean2: I return true only when ALL of my rows are true  
 
-<img width="1596" alt="multirow-bool1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/117c8196-538f-40ac-b892-fc8e1b2c4cd9">
+<img width="1174" alt="04-19" src="https://github.com/user-attachments/assets/00a88297-7727-4dac-a5cf-3c671e25de89" />
 
 #### Step 3: Create Expression Variables
 
 * id: `bool1` expression: `any of boolean1`
 * id: `bool2` expression: `all of boolean2`
 
-<img width="1134" alt="multirow-bool-variables" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/43bf5db6-e663-460c-8263-57f70ad43059">
-
+<img width="894" alt="04-20" src="https://github.com/user-attachments/assets/aa579055-e251-45fe-858d-13923b1d653e" />
 
 #### Step 4: Create Note outputs within which to call Expression Variables
 
@@ -532,8 +538,7 @@ Create two different note outputs
 id: `note1` text: Boolean1: Are any of my rows true? 
 id: `note2` text: Boolean2: Are all of my rows true? 
 
-<img width="1592" alt="multirow-notes" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/49275a14-523e-4a47-930d-6eac078c34c8">
-
+<img width="1176" alt="04-21" src="https://github.com/user-attachments/assets/1ebdb079-44de-40f4-a69a-1faa364b28cf" />
 
 #### Test
 
@@ -550,15 +555,15 @@ The screenshots below were produced following the same steps as we took to produ
 
 Creating variables
 
-<img width="1131" alt="multirow-math-variables" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/c45b434b-6554-4ff8-988c-8c39a3324bc4">
+<img width="894" alt="04-22" src="https://github.com/user-attachments/assets/065efeef-84ba-4dfa-9214-2edcfa1bae44" />
 
 Creating inputs
 
-<img width="1570" alt="multirow-math-variables2" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/e596a9b9-be5d-43f6-8d60-4d988d3e4171">
+<img width="1171" alt="04-23" src="https://github.com/user-attachments/assets/0b1eebb7-b586-4bd1-9ece-107db8e6550c" />
 
 Creating notes
 
-<img width="1571" alt="multirow-math-notes" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/dffbbbaf-a46d-4694-94d0-189f8cb9356d">
+<img width="1170" alt="04-24" src="https://github.com/user-attachments/assets/2589bd35-3686-4bbc-982b-72192cef8ee4" />
 
 Filling side test
 
@@ -591,7 +596,7 @@ Filling side after selecting 4 rows and triggering visibility rules:
 
 Composer side:
 
-<img width="1915" alt="multirow-count-composer" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/62d61c21-cb8f-4aa0-a6ae-c7b3daf2342f">
+<img width="1468" alt="04-25" src="https://github.com/user-attachments/assets/a7da399e-c625-47dd-a631-31c7ed79cb19" />
 
 ### Creating a similar example
 
@@ -601,8 +606,8 @@ See the screenshot above for numbered assistance in following these instructions
 2. Create a note output. It can be inside or outside of the multi-row group. (In the above example, the note output is **outside** the row group).
 3. Create an expression variable to use within the Note output. 
     * Example expression variable: ID: `count1`, Expression: `count(rowgroup1)`
-4. Add your expression variable to your note in the "edit Markdown" field along with a descriptive text. Remember that when using an expression variable within a Note Markdown field, surround it with curly braces.
-    * Example of this expression variable within the note Markdown field: You have selected multi-row items!
+4. Add your expression variable to your note along with a descriptive text. Remember that when using an expression variable within a field label, surround it with curly braces. 
+    * Example note text: `You have selected {count1} multi-row items.`
 5. Add a new group.
 6. Add an input type in that group. 
 7. Write a visibility rule for that input that will determine when it will be shown. The rule below will show this input field if there are more than 3 active multi-row items.
@@ -634,7 +639,7 @@ Visibility rule: `boolean1 = true`
 
 On the Composer side
 
-<img width="1591" alt="rowgroup-visibility1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/1d7da42e-3255-4836-87b1-369cc8c7e090">
+<img width="1172" alt="04-26" src="https://github.com/user-attachments/assets/c61094df-2d28-4a53-851c-0a28ca436cd6" />
 
 On the filling side
 
@@ -695,26 +700,27 @@ Follow the guide below for screenshots of this process.
  
 **Click the "Add item" button and select "Structure", then "Survey Group".**
 
-<img width="1630" alt="survey-group" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/2144acd6-89ad-43e3-be93-18c7805872d8">
+<img width="1191" alt="04-27" src="https://github.com/user-attachments/assets/2acb96c1-6a96-4c80-9c62-4dc529fbdf55" />
+
 
 **Next, survey values are needed to populate the Survey group. Create a list (Global or local) which will comprise your inputs.**
 
-<img width="1131" alt="survey-input-list" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/e49c116f-8ca7-40b6-a497-2d6d16d43120">
+<img width="893" alt="04-28" src="https://github.com/user-attachments/assets/b6e37c3e-c3ba-49df-8a2d-81b184980909" />
 
 **Next, apply your list of survey values to a survey group**  
 
 Click the hamburger icon in the top-right corner of the survey group. Then, select the list you wish to apply.
 
-<img width="936" alt="select-survey-input-list" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/9649bfce-1104-4c29-87e1-0ede7cb92710">
+<img width="895" alt="04-29" src="https://github.com/user-attachments/assets/6d707347-a451-4c34-81ba-43f6848d6fe3" />
+
 
 **After that, create survey inputs by creating a survey input within the survey group**.
 
-<img width="1595" alt="create-survey-input" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/601452e5-79a7-48ec-a99b-a7256dfba692">
+<img width="1158" alt="04-30" src="https://github.com/user-attachments/assets/517228f1-0f10-43aa-bd40-a021d0240f97" />
 
 
 ---
 
-**Example screenshots**
 ## Syntax for Survey type logic writing: Matching single and multiple items 
 
 When matching a single item:  
@@ -741,9 +747,9 @@ We create a survey group and three survey inputs:
 
 We create three survey options via a local list. These options describe the quality of service:
 
-* `opt1` :  poor
-* `opt2` :  average
-* `opt3` :  good
+* `opt1` :  Poor
+* `opt2` :  Acceptable
+* `opt3` :  Good
 
 We add a visibility rule to a text field inside the survey group that will appear on the filling side if a user selects `opt1: poor` and to describe "Staff Friendliness".
 
@@ -752,7 +758,8 @@ We add a visibility rule to a text field inside the survey group that will appea
 
 On the Composer side:
 
-<img width="1593" alt="survey-example1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/c4284dd2-2dc6-4a16-9d15-1f95cc67af03">
+<img width="1171" alt="04-31" src="https://github.com/user-attachments/assets/19b8da78-b6c1-4d05-980d-dc3d763720ab" />
+<img width="894" alt="04-32" src="https://github.com/user-attachments/assets/b19f2212-02c0-4fa0-9a8e-5aa2d6d2c49f" />
 
 On the filling side:
 
@@ -798,7 +805,8 @@ To check if Time1 is earlier than Time2, use the "less than" operator: `>`
 
 On the Composer side:
 
-![time1](https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/5a3a53cd-b022-4f2b-b8f0-d63231637d46)
+<img width="1169" alt="04-33" src="https://github.com/user-attachments/assets/85f0e166-ef1e-4069-8bbb-cd2eeb4b45c8" />
+<img width="896" alt="04-34" src="https://github.com/user-attachments/assets/3beb1df4-951d-4f51-a3d9-a7c026defafe" />
 
 On the filling side:
 
