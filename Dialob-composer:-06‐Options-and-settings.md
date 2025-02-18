@@ -42,25 +42,20 @@ The Dialog options give you
 
 Dialog options can be accessed by clicking the Options button on the top menu bar.
 
-<img width="1914" alt="menu-bar" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/2cbff676-91ea-48e0-921e-2686bebc015a">
-
+<img width="1466" alt="06-01" src="https://github.com/user-attachments/assets/857ad915-6d76-41ae-b9b6-0d93b5cb11a5" />
 ---
 
-### Options tab
+### Content
 
-<img width="932" alt="dialog-options1" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/8cef01b1-02f7-466f-a871-bb13a27b9afb">
+![06-02](https://github.com/user-attachments/assets/435fc4a3-c317-4a73-8639-e3c47f650b5d)
 
-#### Dialog name
+#### Form name
 
 A String representing your form's name, not technical ID. This can be changed at any time.
 
 #### Labels
 
 For grouping and filtering purposes, you can create arbitrary labels for your forms.  This can be used to filter by label when you request a list of forms or to identify which forms belong to which application if you have several applications using the same Dialob backend.
-
-#### Default submit URL
-
-This is where completed session data is POST-ed in JSON format.
 
 #### Question visibility during filling
 
@@ -76,18 +71,21 @@ This drop-down gives you multiple global options to apply to your questions.
 
 ---
 
-### Information Tab
+#### Technical name 
+The unique ID of this form. It is automatically set upon creating a new form, and it cannot be changed.It can be copied to clipboard by clicking on the icon.
 
-<img width="924" alt="dialog-options3" src="https://github.com/digiexpress-io/digiexpress-parent/assets/88784555/e58e53b2-1a4e-488c-b52f-67efdefe3c9f">
+#### Instance ID 
+The instance ID. It can be copied to clipboard by clicking on the icon.
 
-This tab gives you the following information:
+#### Created 
+The date/time of when this form was created.
 
-* **ID:** The session ID
-* **Technical name:** The unique ID of this form. It is automatically set upon creating a new form, and it cannot be changed.
-* **Created:** The date/time of when this form was created.
-* **Last saved:** The date/time of the last save. The save action takes place upon **every change**, even if it is not immediately reflected in this field.
-* **Stats:** General information about the elements in the form.
-  * **Items:** The sum of active and inactive questions in this form.
-  * **Lists:** The total number of lists in this form, whether or not they have been applied to questions.
-  * **Variables:** The sum of active and inactive context and expression variables in this form.
+#### Last saved 
+The date/time of the last save. The save action takes place upon every change, even if it is not immediately reflected in this
+
+#### Composer version 
+The version of the Composer UI currently used.
+
+#### Backend version 
+The version of the Composer backend currently used.
 
