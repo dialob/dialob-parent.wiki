@@ -1,7 +1,7 @@
 # User Documentation
 
-[Learn about the Dialob Platform and Architecture](#about)  
-[Read about Dialob features](#features)  
+[Learn about the Dialob Platform and Architecture](https://github.com/dialob/dialob-parent/wiki/Dialob-composer:-01%E2%80%90Introduction#about-the-platform)  
+[Read about Dialob features](https://github.com/dialob/dialob-parent/wiki/Dialob-composer:-01%E2%80%90Introduction#dialob-features)  
 
 
 ---
