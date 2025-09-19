@@ -37,8 +37,6 @@ The Dialob dialog lifecycle management concept is described below:
 ![](about-dialob/picture_3.png)
 
 
-Learn more on [dialob.io](http://www.dialob.io).
-
 ---
 
 ## Dialob features
