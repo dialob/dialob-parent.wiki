@@ -30,12 +30,11 @@ The image below represents the Dialob logical architecture:
 
 ![](about-dialob/picture_2.png)
 
-**Dialob R&D** is continuously evaluating new technologies as potential additions to Dialob for the purpose of improving its online dialog creation capabilities.
+**Dialob platform** is continuously improving it's functionalities evaluating new technologies like AI support as potential additions to Dialob for the purpose of improving its online dialog creation capabilities.
 
 The Dialob dialog lifecycle management concept is described below:
 
 ![](about-dialob/picture_3.png)
-
 
 ---
 
@@ -45,7 +44,7 @@ From the first moment, you can start taking advantage of Dialob's wide range of 
 
 * **Logic-building**: Use rich yet simple logic-building expressions with _Dialob Expression Language (DEL)_ to control the flow of dialogs and, in turn, create a highly configurable end-user filling side.
 
-* **Complex validation and visibility rules with built-in functions, DEL, or Java regular expressions**: Using DEL, intricate and detailed forms with interconnected visibility and validation logic can be created, resulting in a fully-customizable and highly-specific user experiences.  Dialob Composer can validate or hide/show any response field based on user inputs. Custom functions can also be created when needed.
+* **Complex validation and visibility rules with built-in functions, DEL, or Java regular expressions**: Using DEL, intricate and detailed forms with interconnected visibility and validation logic can be created, resulting in a fully-customizable and highly-specific user experiences. Dialob Composer can validate or hide/show any response field based on user inputs. Custom functions can also be created when needed.
 
 * **Constant communication between front and backend = Saving on the fly, data security**: Because Dialob Composer (frontend) is in constant contact with Dialob Manager (backend), changes are saved as they happen. There is no fear of losing work. This provides the additional benefit of security: Data cannot be manipulated on the front end, because the backend does all the heavy lifting.  
 
