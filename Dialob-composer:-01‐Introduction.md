@@ -71,4 +71,6 @@ From the first moment, you can start taking advantage of Dialob's wide range of 
 
 * **Localisation**: Dialog questions and list items can be individually translated to / from English, Finnish, Swedish, or Estonian languages. In addition, custom languages can also be created.
 
+* **AI Translation**: Dialob Composer can integrate with an external AI translation service to automatically translate form content between languages. The AI translation feature can translate item labels, descriptions, validation messages, and choice lists while preserving markdown and expression language syntax. Human validation of AI translations is supported through visual indicators.
+
 

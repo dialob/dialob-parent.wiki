@@ -459,6 +459,161 @@ In this example, we select "Estonian" from the dropdown and then select "Preview
 
 ---
 
+## AI Translation
+
+### Quick Summary
+
+* AI translation service integration automates the translation of form content between languages
+* The feature requires backend configuration and an external translation service
+* AI translations are marked with visual indicators showing source language and timestamp
+* Translations can be triggered individually or in bulk across missing entries
+* Human validation is supported through indicator flags that can be removed after review
+* The feature preserves markdown formatting and expression language syntax
+
+---
+
+### Overview
+
+Dialob Composer can integrate with external AI translation services to automatically translate form content from one language to another. This feature significantly speeds up the process of creating multilingual forms by providing automated translations that can be reviewed and validated by users.
+
+The AI translation service translates:
+* Item labels (questions, groups, pages)
+* Item descriptions
+* Validation messages
+* Choice list entries (valuesets)
+
+The translation process preserves special formatting such as markdown syntax and Dialob Expression Language (DEL) expressions, ensuring that the functional aspects of your forms remain intact across languages.
+
+---
+
+### Configuration
+
+The AI translation feature requires configuration in the Dialob backend. The backend must have the `composer.translationServiceUrl` property defined to point to the translation service endpoint.
+
+**Important**: If the translation service URL is not configured, all AI-related features will be hidden from the Composer UI.
+
+---
+
+### Translation IDs
+
+When collecting entries for translation, the system constructs translation IDs that follow the same format used for CSV upload/download:
+
+| ID Format | Example | Description |
+|-----------|---------|-------------|
+| `i:{itemId}:l` | `i:group1:l` | Item label |
+| `i:{itemId}:d` | `i:group1:d` | Item description |
+| `i:{itemId}:v:{ruleIndex}` | `i:group1:v:0` | Validation message |
+| `vs:{valueSetId}:{entryIndex}:{entryId}` | `vs:vs1:0:choice1` | Value set entry |
+
+This ensures consistency across all translation-related features in Dialob.
+
+---
+
+### Using AI Translation
+
+The AI translation feature appears in several places within the Composer interface:
+
+#### 1. Item Options Dialog
+
+When editing an item's options (labels, descriptions), a translate button appears next to fields that have no translation in the target language but have content in the currently active language. The button shows a tooltip indicating the source and target languages.
+
+Clicking the translate button sends the text to the AI translation service and applies the result automatically.
+
+<img width="896" alt="image" src="https://github.com/user-attachments/assets/06f6ad70-65af-440e-a224-55ed7421c0c0" />
+
+#### 2. Choice Editor
+
+In the choice editor for lists, a translate button appears in the first column header. This button allows you to translate all missing choice entries for the currently selected language at once.
+
+<img width="1402" alt="image" src="https://github.com/user-attachments/assets/ad16a393-b5d7-44c6-a798-a9b036eb780e" />
+
+Clicking the button opens a confirmation dialog showing:
+* The source language (currently active language)
+* The target language
+* The number of entries to be translated
+
+After confirmation, all untranslated choice entries are sent for translation and applied to the list.
+
+<img width="595" alt="image" src="https://github.com/user-attachments/assets/c412c112-5903-499f-8ea4-10a2d3cb117c" />
+
+#### 3. Translations Dialog
+
+The Translations dialog provides the most comprehensive AI translation features:
+
+**Missing Translations Tab:**
+* Shows all missing translations across the form
+* Individual translate buttons appear next to each missing entry
+* A "Translate all missing" button translates all missing entries across all languages
+* The bulk translation shows a progress dialog for each language being processed
+* After bulk translation, a review dialog displays all new translations for confirmation before applying
+
+<img width="909" alt="image" src="https://github.com/user-attachments/assets/a313508f-7b8f-4d86-9287-48b80b04f0cc" />
+
+<img width="508" alt="image" src="https://github.com/user-attachments/assets/8046f0b4-0119-4b18-a6b5-e0a3bdf0c1fc" />
+
+<img width="1414" alt="image" src="https://github.com/user-attachments/assets/87816134-084a-4ae9-814e-a9daf6d0e271" />
+
+**AI Translations Tab:**
+* A dedicated tab showing all AI-translated content in one place
+* Displays each translated entry with its source language and translation timestamp
+* Allows easy review and validation of all AI translations
+* Provides quick navigation to translated items
+
+<img width="911" alt="image" src="https://github.com/user-attachments/assets/1943b854-ac9a-4505-9392-0fdcc5ead33e" />
+
+---
+
+### AI Translation Indicators
+
+When content is translated using AI, it is marked with a visual indicator (flag icon) that shows:
+* The translated text
+* The source language it was translated from
+* The timestamp of when the translation occurred
+
+These indicators appear throughout the Composer wherever AI-translated content exists, making it easy to identify which entries have been automatically translated and may benefit from human review.
+
+**Validating Translations:**
+
+To mark a translation as human-validated:
+1. Click on the AI indicator flag, OR
+2. Make any change to the translated text
+
+Either action removes the AI indicator and removes the entry from the AI translations metadata list, signifying that a human has reviewed and validated the translation.
+
+---
+
+### Translation Workflow
+
+**Individual Item Translation:**
+1. Navigate to the item you want to translate
+2. Ensure the source language is set as the active language
+3. Switch to the target language using the language dropdown
+4. Click the translate button next to the empty field
+5. The AI translation is applied automatically
+6. Review the translation and click the AI indicator to mark as validated
+
+**Bulk Translation:**
+1. Open the Translations dialog from the top menu
+2. Navigate to the "Missing translations" tab
+3. Click "Translate all missing"
+4. A progress dialog shows translation progress for each language
+5. Review the translations in the preview dialog
+6. Click "Apply" to confirm or "Cancel" to discard
+7. Review AI translations in the "AI Translations" tab as needed
+
+---
+
+### Important Notes
+
+* Empty string labels are intentionally not translated, as they are sometimes used for structural purposes
+* The source language for translations is always the currently active language in the Composer
+* Translation IDs sent in the request are returned in the response and used to apply translations to the correct items
+* Multiple languages can be translated in sequence during bulk operations
+* All translations preserve markdown formatting and DEL expressions
+* AI-translated content should be reviewed by users familiar with the target language for accuracy and context
+
+---
+
 # Unique identifiers
 
 ## Quick Summary
