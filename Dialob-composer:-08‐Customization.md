@@ -128,3 +128,5 @@ This integration allows you to extend the functionality of your Dialob forms by 
 ### AI Translation Integration
 
 To integrate the AI translation service (LLM translator), the Dialob backend needs to have the configuration property `composer.translationServiceUrl` defined and pointing to the URL of the exact endpoint for translation, with `/api/translate` suffix. If the translation service URL is not configured, all AI-related features will be hidden from the Composer UI.
+
+Read more: [Using the AI translation feature](https://github.com/dialob/dialob-parent/wiki/Dialob-composer:-03%E2%80%90Advanced-operations#ai-translation)
