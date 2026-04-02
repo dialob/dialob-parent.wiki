@@ -97,29 +97,29 @@ To integrate theWrench flow function into Dialob, you can follow these steps:
 
 3. Once the custom function is registered, you can use it in your Dialob forms just like any other function. For example, you can call the `strFlow` function in an expression variable to execute a flow and retrieve its result. In this case, we will use the `strFlow` function to call a flow named `DialobFlowTest` with the required parameters and output key, storing this in a variable named `message`.
 
-    <img width="1215" height="494" alt="01" src="https://github.com/user-attachments/assets/ace98844-dad2-4c39-a598-39f0c92ffb90" />
+    <img width="1215" alt="01" src="https://github.com/user-attachments/assets/ace98844-dad2-4c39-a598-39f0c92ffb90" />
 
 
 4. The input and output parameters need to be in sync with the flow definition. In this example, we are passing a parameter named `name` whose value comes from the variable `inputName`, and we are expecting to retrieve a result with the key `result`. To verify this, you can check the flow definition in theWrench to ensure that it is set up to receive the `name` parameter and return a value with the key `result`.
 
-    <img width="372" height="380" alt="02" src="https://github.com/user-attachments/assets/f64c64d0-6a21-4ad4-8e73-5c51f48ad809" />
+    <img width="372" alt="02" src="https://github.com/user-attachments/assets/f64c64d0-6a21-4ad4-8e73-5c51f48ad809" />
 
-    <img width="653" height="380" alt="03" src="https://github.com/user-attachments/assets/aaebfb2d-78e3-4db7-ac0f-bf85a47eb2f1" />
+    <img width="653" alt="03" src="https://github.com/user-attachments/assets/aaebfb2d-78e3-4db7-ac0f-bf85a47eb2f1" />
 
 
 5. This variable can then be used in your form to display the result or to make decisions based on the flow's output. Here's an example of how you might use this in a form. A text input called `inputName` is used to capture the user's input, and the `message` variable is used to display the result from the flow in a note item.
 
-    <img width="1175" height="359" alt="04" src="https://github.com/user-attachments/assets/a9f1ec9f-cc37-49f5-b4f1-6d2fb22f21a5" />
+    <img width="1175" alt="04" src="https://github.com/user-attachments/assets/a9f1ec9f-cc37-49f5-b4f1-6d2fb22f21a5" />
 
 
 6. You can use visibility rules to control when the result is displayed based on the flow's output. For example, you might want to only show the note item if the flow returns a certain value, or only after certain questions have been answered. Here we define a visibility rule for the note item that checks if the `inputName` question is answered and the `message` variable is not empty, ensuring that the note is only shown after the flow has been executed and a result has been returned.
 
-    <img width="912" height="495" alt="05" src="https://github.com/user-attachments/assets/2549ba37-018d-4c1d-9a1f-aeff89724801" />
+    <img width="912" alt="05" src="https://github.com/user-attachments/assets/2549ba37-018d-4c1d-9a1f-aeff89724801" />
 
 
 7. Finally, make sure to test the integration to ensure that the function is working correctly and that the flow is being called as expected. This is an example on the filling side.
 
-    <img width="929" height="229" alt="06" src="https://github.com/user-attachments/assets/994d7948-4aa9-4781-8779-e02bc985bfeb" />
+    <img width="929" alt="06" src="https://github.com/user-attachments/assets/994d7948-4aa9-4781-8779-e02bc985bfeb" />
 
 This integration allows you to extend the functionality of your Dialob forms by leveraging the capabilities of theWrench flows, enabling more complex logic and interactions within your forms.
 
