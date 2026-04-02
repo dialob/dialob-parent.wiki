@@ -26,15 +26,8 @@ The image below represents the Dialob structural hierarchy:
 
  * **Dialog session repository**: Repository that tracks all the changes, dialog requests, and responses, of each unique dialog session. The gathered data provides a full audit trace of each dialog session and thus provides the baseline for further optimization of the online dialogs.
 
-The image below represents the Dialob logical architecture:
-
-![](about-dialob/picture_2.png)
-
 **Dialob platform** is continuously improving it's functionalities evaluating new technologies like AI support as potential additions to Dialob for the purpose of improving its online dialog creation capabilities.
 
-The Dialob dialog lifecycle management concept is described below:
-
-![](about-dialob/picture_3.png)
 
 ---
 
@@ -72,6 +65,3 @@ From the first moment, you can start taking advantage of Dialob's wide range of 
 * **Localisation**: Dialog questions and list items can be individually translated to / from English, Finnish, Swedish, or Estonian languages. In addition, custom languages can also be created.
 
 * **AI Translation**: Dialob Composer can integrate with an external AI translation service to automatically translate form content between languages. The AI translation feature can translate item labels, descriptions, validation messages, and choice lists while preserving markdown and expression language syntax. Human validation of AI translations is supported through visual indicators.
-
----
-**Labels:** label_type_reference | label_sys_database | label_status_stable
