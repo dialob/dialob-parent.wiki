@@ -245,6 +245,18 @@ The behaviour of these two operators can be seen in how questions are displayed 
 
 * **`isIban()` , `isNotIban()`**: Used for validating IBAN numbers. Can contain spaces.
 
+* **`format(*Text*)`**: Builds a string by interpolating item values into a template, using the same `{itemId}` placeholder syntax as note and question labels. The argument must be a string literal. Return type is *Text*. This is typically used in expression variables to concatenate strings together with answer values.
+
+  The template supports the same placeholder formats as labels:
+  * `{itemId}` inserts the value of the item (for choice items, the selected entry's label).
+  * `{itemId:key}` inserts the raw stored key of a choice item rather than its label.
+  * `{itemId:uppercase}` / `{itemId:lowercase}` change the case of the inserted value.
+  * `{itemId:#,##0.00}` formats a number with a custom decimal pattern.
+
+  Example expression variable value: `format('Hello {firstName}, your total is {total:#,##0} euros')`. The variable automatically recomputes whenever any referenced item value changes. Note that placeholders reference items by ID only; to interpolate a calculated value, define an expression variable for it and reference that variable's ID (for example `{sum}`, not `{q1 + q2}`).
+
+  `format()` calls are checked the same way as any other expression, and problems are shown in the error list. If the argument is not a string literal (for example `format(text1)`), the error "format() argument must be a string literal" is shown, and if the template references an ID that does not exist in the form, the error "Unknown item in format() template" is shown.
+
 **NOTE**: Although the list of inbuilt functions can be extended via Java or Groovy, users should consider using service requests instead as an alternative to functions. This especially true in cases where the scope of functions is growing larger and more complex.  
 
 ---
@@ -269,7 +281,7 @@ Language specification follows ISO-639-1 two-character abbreviations. [See list 
 | `or`              |  `today()`          |                 |
 | `true`            |  `week`             |                 |
 | `valid`           |  `weeks`            |                 |
-|                   |  `year`             |                 |
+| `format`          |  `year`             |                 |
 |                   |  `years`            |                 |
 
 ---
@@ -385,6 +397,9 @@ When using validations, the logic works opposite to visibility and required logi
   * Validation rules
   * Visibility rules
   * Requirement rules
+* In addition, there are rules for more specific purposes:
+  * Read only rules
+  * Add row and remove row rules (multi-row groups only)
 * Different types of rules are written in different places in Composer
 
 ---
@@ -406,6 +421,12 @@ The current state of Required and Validations is also "monitored" across all vis
   * As a basic example, validation logic can be used to require a user to answer a question about his/her age with numbers only. If the user enters a short text or series of letters in the "age" field, the validation logic will catch this mistake and require the user to enter input in the specified correct format: Integer.  Validations are highly-customizable and can be written in a rich and complex manner.
   * Validation logic can also be written with Java Regular Expressions
 
+In addition to these three, there are rules which serve more specific purposes:
+
+* **Read only logic**: Defines if the answer to a given Request is locked, so that it is shown to the user but cannot be changed. Read more in [Read Only Rules](#read-only-rules).
+
+* **Add row and remove row logic**: Defines if the user is allowed to add new rows to, or remove rows from, a multi-row group. Read more in [Multi-row Group Rules](#multi-row-group-rules).
+
 **Important notes**:
 
 * When logic rules perform their evaluations, the only outcome that counts is `true`. This means that if expressions do not validate to `true`, then the Visibility, Required, and Validation form control elements will not do anything, as they only operate based on evaluations of `true`. These rule elements will not exist in the context of the form.
@@ -416,7 +437,9 @@ The current state of Required and Validations is also "monitored" across all vis
 
 Rules can be edited when opening the item edit dialog, by clicking on the hamburger icon in the corner of the item, and selecting "Options". Different tabs are used for different rules.
 
-* **Visibility and Requirement Rules**: In the "Rules" tab.
+* **Visibility, Requirement and Read only Rules**: In the "Rules" tab.
+
+* **Add row and Remove row Rules**: In the "Rules" tab of a multi-row group.
 
 * **Validation Rule**: In the "Validations" tab. 
 
@@ -700,7 +723,7 @@ To make a validation message appear to the user on the filling side, the DEL rul
 * Visibility rules determine when and if a particular question is shown on the filling side.
 * Requirement rules determine whether a question must be answered before proceeding to the next page or completing the form.
 * Visibility and Requirement rules should be written in the "Rules" tab of the item edit dialog.
-* Visibility rules can be written for local list items using when expanding the list item and typing the rule in the "Visibility" field. The highlighted eye icon indicates that a visibility rule is present.
+* Visibility rules can be written for local list items by clicking the edit icon in the visibility column of the list item and typing the rule in the editor that opens below the row. The highlighted eye icon indicates that a visibility rule is present.
 
 <img width="890" alt="05-13" src="https://github.com/user-attachments/assets/5b59ec38-89c6-4d2b-8a15-d32a52eb3091" />
 
@@ -727,6 +750,56 @@ When considering how to write visibility and requirement rules to be triggered a
 <img width="894" alt="05-15" src="https://github.com/user-attachments/assets/2140199a-f223-4a28-af5a-c256205ed560" />
 
 In this case, text2 will only be a required field if the response to boolean1 in the previous field is `true`. 
+
+---
+
+# Read Only Rules
+
+## Quick Summary
+
+* Read only rules determine when the answer to a question is locked on the filling side, so that it is visible but cannot be changed.
+* Read only rules should be written in the "Read only" field of the "Rules" tab of the item edit dialog.
+* Items inside a group inherit the read only state of the group, unless they have a read only rule of their own.
+* Items with a read only rule show a read only indicator icon, which opens the "Rules" tab when clicked.
+
+---
+
+## Overview
+
+**Read only rules** determine when a question is shown to the user without letting them change its answer. This is useful, for example, when an answer has been pre-filled from a context variable or a default value and should only be confirmed by the user, or when answers should be locked once a certain condition is met.
+
+Like visibility and requirement rules, read only rules must evaluate to a Boolean value. When the rule evaluates to `true`, the question is read only, and the filling side will not accept new answers to it. Simply writing `true` in the Read only field is enough to make the question always read only.
+
+A read only rule can also be written for a group. In that case, all items inside the group become read only when the rule evaluates to `true`, unless an item has a read only rule of its own, which then takes precedence.
+
+Example: To lock `text2` after the user has confirmed their answers with the boolean question `confirmed`, write the following read only rule for `text2`:
+
+`confirmed = true`
+
+---
+
+# Multi-row Group Rules
+
+## Quick Summary
+
+* Multi-row groups have two additional rules: "Add row when" and "Remove row when".
+* These rules control whether the user is allowed to add new rows to, or remove existing rows from, a multi-row group.
+* Both rules are written in the "Rules" tab of the multi-row group's edit dialog, and are only shown for multi-row groups.
+* If a rule is not defined, adding and removing rows is always allowed.
+
+---
+
+## Overview
+
+By default, the user can add as many rows to a multi-row group as they want, and remove any of them. The **Add row when** and **Remove row when** rules make it possible to limit this.
+
+* **Add row when**: When this rule evaluates to `true`, new rows can be added to the group. When it evaluates to `false`, adding rows is disabled.
+* **Remove row when**: When this rule evaluates to `true`, rows can be removed from the group. When it evaluates to `false`, removing rows is disabled.
+
+The `count(rowgroupId)` function is especially useful here, as it gives the number of rows currently in the group. For example, to allow at most 5 rows and to always keep at least one row in the multi-row group `rowgroup1`:
+
+* Add row when: `count(rowgroup1) < 5`
+* Remove row when: `count(rowgroup1) > 1`
 
 ---
 
