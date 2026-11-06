@@ -337,6 +337,7 @@ Note that empty texts are considered missing translations, in the same way as te
 ## Quick Summary
 
 * The tree view on the left side of the Composer window shows you the current order of present form items
+* A **Label** / **ID** control at the top of the navigation pane switches between item labels and item IDs
 * To rearrange items, drag and drop them within the tree
 
 ---
@@ -348,6 +349,17 @@ Tree view shows you the current hierarchy of items as they appear both on the Co
 To rearrange your form items, simply click on them in the tree view, and then drag and drop them in the desired location.
 
 Expression variables scoped to a multi-row group are shown in the tree as children of that multi-row group. They cannot be dragged to other locations, but as with other items in the tree, they can be used to navigate to the variable in the form or to open its editing dialog.
+
+### Showing labels or IDs
+
+At the top of the navigation pane, a **Label** / **ID** control chooses what each row shows. **Label** is selected by default. The choice applies to the navigation tree only. It does not change labels on the form or on the filling side.
+
+* **Label**: each item shows its label in the active form language. If the item has no label, its ID is shown instead. Hovering an item shows its ID.
+* **ID**: each item shows its ID. Hovering an item shows its label when that label is different from the ID.
+
+<img width="319" alt="navigation-tree-labels" src="https://github.com/user-attachments/assets/c01232c0-c529-43d9-8fcc-3047e302a3a0" />
+
+<img width="296" alt="navigation-tree-ids" src="https://github.com/user-attachments/assets/2a862693-663a-4eb5-ae29-13b0667addc4" />
 
 ---
 

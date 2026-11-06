@@ -763,6 +763,7 @@ The next part outlines the use of context and expression variables.
 * Custom variables are created in the "Variables" menu item at the top of the Composer screen
 * Expression variables scoped to a multi-row group are created from the "Add item" menu of the multi-row group
 * Changes in the variables window are applied by clicking "Save"
+* Changing a variable's ID and then clicking "Save" keeps a new variable under that ID, and renames a variable that is already on the form
 * Custom variables have many use cases, including
   * Pre-filling data on a question 
   * Initialising a form filling session with prefilled data
@@ -784,7 +785,7 @@ Variables are shown as tables, where each row is one variable. Editing works in 
 
 Each row also has buttons for deleting the variable and for inserting a new variable directly below it, as well as a drag handle that can be used to reorder variables. The "Users" column shows how many items use the variable, and clicking the number lists those items, so that you can navigate directly to them.
 
-Changes made in the variables window are not applied until you click "Save". When the ID of an expression variable is changed, rules referring to the variable are updated to use the new ID.
+Changes made in the variables window are not applied until you click "Save". You can change a variable's ID before saving. A variable that is not on the form yet is saved under the ID you entered. Changing the ID of a variable that is already on the form renames that variable. When the ID of an expression variable is changed, rules referring to the variable are updated to use the new ID.
 
 **NOTE**: Expression variables which are scoped to a multi-row group are not shown in the variables window. They are managed directly within the multi-row group, as described in [Expression variables in multi-row groups](#expression-variables-in-multi-row-groups).
 
